@@ -1,0 +1,236 @@
+"""Command line."""
+
+import argparse
+import json
+import math
+import os
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import __version__
+from .log import Log, LogError, Pool, read
+from .pool import idle_gaps, jobs, peak, percentile, replay, smallest
+
+STEPS = (1, 2, 3, 5, 8, 12, 20, 30, 50, 80, 120, 200, 300, 500, 800)
+UNLOGGED_LIMIT = 0.05
+COLOR = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+
+
+def problems(pool: Pool) -> list[str]:
+    """Reasons to think that the log leaves statements out."""
+    found = []
+    if pool.shortest >= 1:
+        found.append(
+            f"The shortest statement in the log took {pool.shortest:.3f} ms. Fast ones seem to be left out."
+        )
+    if pool.unlogged > UNLOGGED_LIMIT * pool.transactions:
+        found.append(
+            f"Postgres counted at least {pool.unlogged} transactions that are not in the log, "
+            f"which has {pool.transactions}."
+        )
+    if pool.lost_lines:
+        found.append(f"{pool.lost_lines} lines are missing from the middle of sessions.")
+    return found
+
+
+def analyse(pool: Pool, args: argparse.Namespace) -> dict[str, Any]:
+    recorded = jobs(pool.sessions)
+    target = args.p99 / 1000
+    best = smallest(recorded, target, args.keep_gaps)
+    most = peak(recorded)
+    sizes = args.sizes or sorted({s for s in STEPS if s < most} | {max(1, best - 1), best, most})
+    held = sum(hold for session in recorded for _, hold in session)
+    gaps = idle_gaps(pool.sessions)
+    start = min(session[0][0] for session in recorded)
+    end = max(sum(session[-1]) for session in recorded)
+    table = []
+    for size in sizes:
+        waits = replay(recorded, size, args.keep_gaps)
+        table.append(
+            {
+                "size": size,
+                "waited_share": sum(w > 0 for w in waits) / len(waits),
+                "mean_ms": sum(waits) / len(waits) * 1000,
+                "p95_ms": percentile(waits, 95) * 1000,
+                "p99_ms": percentile(waits, 99) * 1000,
+                "max_ms": max(waits) * 1000,
+            }
+        )
+    return {
+        "pool": pool.name,
+        "transactions": pool.transactions,
+        "sessions": len(pool.sessions),
+        "seconds": end - start,
+        "peak": most,
+        "average": held / (end - start) if end > start else 0.0,
+        "idle_share": sum(g[1] for g in gaps) / held if held else 0.0,
+        "smallest": best,
+        "smallest_without_idle": smallest(jobs(pool.sessions, no_idle=True), target, args.keep_gaps),
+        "sizes": table,
+        "idle_gaps": [
+            {
+                "after": gap[0],
+                "before": gap[1],
+                "seconds": seconds,
+                "times": times,
+                "smallest_without": smallest(jobs(pool.sessions, gap), target, args.keep_gaps),
+            }
+            for gap, seconds, times in gaps[: args.gaps]
+            if seconds >= 0.01 * held  # less than that can be rounding of the log times
+        ],
+        "failed_statements": pool.failed,
+        "unfinished_transactions": pool.unfinished,
+        "unlogged_transactions": pool.unlogged,
+        "problems": problems(pool),
+    }
+
+
+def ms(value: float) -> str:
+    return (
+        f"{value / 1000:,.1f} s"
+        if value >= 1000
+        else f"{value:.0f} ms"
+        if value >= 1 or not value
+        else "<1 ms"
+    )
+
+
+def plural(count: int, noun: str) -> str:
+    return f"{count:,} {noun}{'' if count == 1 else 's'}"
+
+
+def show(result: dict[str, Any], target: float) -> None:
+    width = max(60, min(shutil.get_terminal_size().columns, 110))
+    print(
+        f"{result['pool']}: {plural(result['transactions'], 'transaction')} from "
+        f"{plural(result['sessions'], 'session')} in {result['seconds']:,.1f} s"
+    )
+    print(
+        f"  open at once: {result['average']:.1f} on average, {result['peak']} at most. "
+        f"{result['idle_share']:.0%} of that time was idle in transaction."
+    )
+    print("\n  pool size   had to wait   p95 wait   p99 wait   longest")
+    for row in result["sizes"]:
+        chosen = row["size"] == result["smallest"]
+        mark = f"   <- smallest with p99 up to {target:g} ms" if chosen else ""
+        start, stop = ("\x1b[32m", "\x1b[0m") if chosen and COLOR else ("", "")
+        print(
+            f"{start}  {row['size']:9}   {row['waited_share']:11.1%}   {ms(row['p95_ms']):>8}   "
+            f"{ms(row['p99_ms']):>8}   {ms(row['max_ms']):>7}{mark}{stop}"
+        )
+    if result["idle_gaps"]:
+        print("\n  Idle in transaction, and the smallest pool if the app did not wait there")
+        print("       idle   times   pool   between")
+        for gap in result["idle_gaps"]:
+            lead = f"  {ms(gap['seconds'] * 1000):>9}   {gap['times']:5}   {gap['smallest_without']:4}   "
+            for prefix, text in ((lead, gap["after"]), (" " * len(lead), "-> " + gap["before"])):
+                room = width - len(prefix)
+                print(prefix + (text if len(text) <= room else text[: room - 3] + "..."))
+        print(f"  {'':9}   {'':5}   {result['smallest_without_idle']:4}   (without any idle time)")
+    notes = list(result["problems"])
+    if result["unlogged_transactions"] and not any("counted" in note for note in notes):
+        notes.append(f"{plural(result['unlogged_transactions'], 'transaction')} may be missing from the log.")
+    if result["failed_statements"]:
+        notes.append(
+            f"{plural(result['failed_statements'], 'statement')} failed. Postgres does not log how long "
+            "they ran, so real waits can be longer."
+        )
+    if result["unfinished_transactions"]:
+        notes.append(
+            f"{plural(result['unfinished_transactions'], 'transaction')} never ended in the log, and "
+            "counted as open until its last line."
+        )
+    print("".join(f"\n  Note: {note}" for note in notes), end="\n" if notes else "")
+
+
+def sizes(value: str) -> list[int]:
+    found = sorted({int(part) for part in value.split(",")})
+    if found[0] < 1:
+        raise ValueError
+    return found
+
+
+def milliseconds(value: str) -> float:
+    number = float(value)
+    if not (math.isfinite(number) and number >= 0):
+        raise ValueError
+    return number
+
+
+def parser() -> argparse.ArgumentParser:
+    result = argparse.ArgumentParser(
+        prog="poolhindsight",
+        description="Replays the transactions in a Postgres csvlog against smaller connection pools.",
+    )
+    result.add_argument("log", nargs="+", type=Path, help="csvlog file; give all files of a rotated log")
+    result.add_argument("--sizes", type=sizes, metavar="N,N", help="pool sizes to show")
+    result.add_argument(
+        "--p99",
+        type=milliseconds,
+        default=10,
+        metavar="MS",
+        help="wait you accept for 99%% of them (10)",
+    )
+    result.add_argument("--pool", metavar="USER@DB", help="only this user and database")
+    result.add_argument("--gaps", type=int, default=3, metavar="N", help="idle gaps to list (3)")
+    result.add_argument(
+        "--keep-gaps",
+        action="store_true",
+        help="a delayed session delays its next transaction too (batch workers)",
+    )
+    result.add_argument(
+        "--allow-incomplete", action="store_true", help="answer even if the log leaves statements out"
+    )
+    result.add_argument("--json", action="store_true", help="one JSON object")
+    result.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    return result
+
+
+def run(args: argparse.Namespace) -> int:
+    log: Log = read(args.log)
+    pools = [pool for pool in log.pools if args.pool in (None, pool.name)]
+    if not pools:
+        raise LogError(f"no {args.pool} in the log. It has: {', '.join(pool.name for pool in log.pools)}")
+    incomplete = {} if args.allow_incomplete else {p.name: found for p in pools if (found := problems(p))}
+    results = [analyse(pool, args) for pool in pools if pool.name not in incomplete]
+    if args.json:
+        report = {
+            "p99_ms": args.p99,
+            "refused_connections": log.refused,
+            "pools": results,
+            "incomplete": incomplete,
+            "no_durations": log.silent,
+        }
+        print(json.dumps(report, indent=2))
+        return 2 if incomplete else 0
+    for number, result in enumerate(results):
+        if number:
+            print()
+        show(result, args.p99)
+    if log.refused:
+        print(f"\nNote: Postgres refused {plural(log.refused, 'connection')}. Their work is not in the log.")
+    if log.silent:
+        print(
+            f"\nNote: no statement durations for {', '.join(log.silent)}. Nothing is known about their waits."
+        )
+    sys.stdout.flush()
+    for name, found in incomplete.items():
+        print(
+            f"poolhindsight: {name}: the log is incomplete, so any pool size would look too good.",
+            *(f"  {problem}" for problem in found),
+            "  Record again with log_min_duration_statement = 0, or use --allow-incomplete.",
+            sep="\n",
+            file=sys.stderr,
+        )
+    return 2 if incomplete else 0
+
+
+def main() -> int:
+    args = parser().parse_args()
+    try:
+        return run(args)
+    except (LogError, OSError) as error:
+        print(f"poolhindsight: {error}", file=sys.stderr)
+        return 2

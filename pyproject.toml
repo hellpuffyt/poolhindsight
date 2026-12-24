@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poolhindsight"
+description = "Replays the transactions in a Postgres log against smaller connection pools and shows how long each would have waited"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hellpuff" }]
+keywords = ["postgres", "postgresql", "connection-pool", "pgbouncer", "pool-size", "idle-in-transaction"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["mypy==1.19.1", "pytest==9.0.3", "ruff==0.14.10"]
+
+[project.scripts]
+poolhindsight = "poolhindsight.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "poolhindsight.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"tools/*" = ["S"]
+"bench/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["src/poolhindsight"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
