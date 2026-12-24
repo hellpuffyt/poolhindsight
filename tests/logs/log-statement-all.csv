@@ -1,0 +1,325 @@
+2026-12-24 06:28:21.704 UTC,"app","postgres",57925,"127.0.0.1:54274",6b2cbb85.e245,1,"idle",2026-12-24 06:28:21 UTC,,0,LOG,00000,"disconnection: session time: 0:00:00.001 user=app database=postgres host=127.0.0.1 port=54274",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,1,"PARSE",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.049 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,1,"PARSE",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.050 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,2,"BIND",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,3,"BEGIN",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,4,"BEGIN",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,2,"BIND",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,3,"BEGIN",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,1,"PARSE",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.071 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,1,"PARSE",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.045 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,4,"BEGIN",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,2,"BIND",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,2,"BIND",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,3,"BEGIN",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,4,"BEGIN",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.715 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,3,"BEGIN",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,4,"BEGIN",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.038 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,5,"PARSE",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.098 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,5,"PARSE",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.086 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,5,"PARSE",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.061 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,6,"BIND",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.057 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,6,"BIND",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.048 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,7,"SELECT",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,7,"SELECT",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,6,"BIND",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.045 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,8,"SELECT",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.015 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,7,"SELECT",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,8,"SELECT",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,8,"SELECT",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,5,"PARSE",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.066 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,6,"BIND",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.040 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,7,"SELECT",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.716 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,8,"SELECT",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,9,"PARSE",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.041 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,10,"BIND",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.166 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,11,"SELECT",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,12,"SELECT",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,9,"PARSE",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.023 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,10,"BIND",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.020 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,11,"SELECT",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,12,"SELECT",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,9,"PARSE",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.035 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,10,"BIND",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,11,"SELECT",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,12,"SELECT",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,9,"PARSE",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.014 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,10,"BIND",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,11,"SELECT",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.745 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,12,"SELECT",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,13,"PARSE",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,14,"BIND",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,13,"PARSE",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,13,"PARSE",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,14,"BIND",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,13,"PARSE",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,15,"COMMIT",2026-12-24 06:28:21 UTC,14/40,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,14,"BIND",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,15,"COMMIT",2026-12-24 06:28:21 UTC,15/48,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,16,"COMMIT",2026-12-24 06:28:21 UTC,14/0,0,LOG,00000,"duration: 0.015 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,16,"COMMIT",2026-12-24 06:28:21 UTC,15/0,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,14,"BIND",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"duration: 0.082 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,15,"COMMIT",2026-12-24 06:28:21 UTC,9/35,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,16,"COMMIT",2026-12-24 06:28:21 UTC,9/0,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.746 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,15,"COMMIT",2026-12-24 06:28:21 UTC,13/34,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.747 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,16,"COMMIT",2026-12-24 06:28:21 UTC,13/0,0,LOG,00000,"duration: 0.402 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,17,"PARSE",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.023 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,17,"PARSE",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.014 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,18,"BIND",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,18,"BIND",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,19,"BEGIN",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,19,"BEGIN",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,20,"BEGIN",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,20,"BEGIN",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,17,"PARSE",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,21,"PARSE",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.022 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,18,"BIND",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,17,"PARSE",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,19,"BEGIN",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,20,"BEGIN",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,18,"BIND",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,19,"BEGIN",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,20,"BEGIN",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,22,"BIND",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.036 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,23,"SELECT",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,24,"SELECT",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,21,"PARSE",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.014 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,22,"BIND",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,23,"SELECT",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,24,"SELECT",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,21,"PARSE",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.015 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,22,"BIND",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,23,"SELECT",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,24,"SELECT",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,21,"PARSE",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,22,"BIND",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,23,"SELECT",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.777 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,24,"SELECT",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.798 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,25,"PARSE",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.035 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.798 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,25,"PARSE",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.023 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.798 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,26,"BIND",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.026 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.798 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,26,"BIND",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.020 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,27,"SELECT",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,27,"SELECT",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,28,"SELECT",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,28,"SELECT",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,29,"PARSE",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,29,"PARSE",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,30,"BIND",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,31,"COMMIT",2026-12-24 06:28:21 UTC,14/41,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,30,"BIND",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,31,"COMMIT",2026-12-24 06:28:21 UTC,15/49,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,32,"COMMIT",2026-12-24 06:28:21 UTC,14/0,0,LOG,00000,"duration: 0.016 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.799 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,32,"COMMIT",2026-12-24 06:28:21 UTC,15/0,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,25,"PARSE",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.019 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,25,"PARSE",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.024 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,26,"BIND",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.020 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,26,"BIND",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.016 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,27,"SELECT",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,27,"SELECT",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,28,"SELECT",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,28,"SELECT",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,29,"PARSE",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,29,"PARSE",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,30,"BIND",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,31,"COMMIT",2026-12-24 06:28:21 UTC,13/35,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,30,"BIND",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"duration: 0.002 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,31,"COMMIT",2026-12-24 06:28:21 UTC,9/36,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,32,"COMMIT",2026-12-24 06:28:21 UTC,13/0,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.800 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,32,"COMMIT",2026-12-24 06:28:21 UTC,9/0,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,33,"PARSE",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.019 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,34,"BIND",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,33,"PARSE",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,34,"BIND",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,35,"BEGIN",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,33,"PARSE",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,36,"BEGIN",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,34,"BIND",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,35,"BEGIN",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,36,"BEGIN",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.034 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,33,"PARSE",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,34,"BIND",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,35,"BEGIN",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,36,"BEGIN",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,35,"BEGIN",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,36,"BEGIN",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.222 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,37,"PARSE",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.022 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,37,"PARSE",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,38,"BIND",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.022 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,38,"BIND",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,39,"SELECT",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,39,"SELECT",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,40,"SELECT",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,40,"SELECT",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,37,"PARSE",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,38,"BIND",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,39,"SELECT",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,40,"SELECT",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,37,"PARSE",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,38,"BIND",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,39,"SELECT",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.833 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,40,"SELECT",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,41,"PARSE",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.050 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,42,"BIND",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.067 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,43,"SELECT",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,44,"SELECT",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,41,"PARSE",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.034 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,42,"BIND",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.025 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,41,"PARSE",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.020 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,43,"SELECT",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,44,"SELECT",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,42,"BIND",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,43,"SELECT",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,44,"SELECT",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,41,"PARSE",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.020 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,42,"BIND",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,43,"SELECT",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.859 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,44,"SELECT",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.012 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,45,"PARSE",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.024 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,46,"BIND",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"duration: 0.016 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,47,"COMMIT",2026-12-24 06:28:21 UTC,13/36,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,48,"COMMIT",2026-12-24 06:28:21 UTC,13/0,0,LOG,00000,"duration: 0.052 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,45,"PARSE",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,46,"BIND",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,45,"PARSE",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,47,"COMMIT",2026-12-24 06:28:21 UTC,9/37,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,46,"BIND",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,48,"COMMIT",2026-12-24 06:28:21 UTC,9/0,0,LOG,00000,"duration: 0.016 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,47,"COMMIT",2026-12-24 06:28:21 UTC,14/42,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,48,"COMMIT",2026-12-24 06:28:21 UTC,14/0,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,45,"PARSE",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,46,"BIND",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.861 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,47,"COMMIT",2026-12-24 06:28:21 UTC,15/50,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.862 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,48,"COMMIT",2026-12-24 06:28:21 UTC,15/0,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,49,"PARSE",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,49,"PARSE",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,49,"PARSE",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,50,"BIND",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,50,"BIND",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,51,"BEGIN",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,51,"BEGIN",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,50,"BIND",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,52,"BEGIN",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,51,"BEGIN",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,49,"PARSE",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.016 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,52,"BEGIN",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,50,"BIND",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.002 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,51,"BEGIN",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,52,"BEGIN",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,52,"BEGIN",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,53,"PARSE",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,53,"PARSE",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,53,"PARSE",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,53,"PARSE",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,54,"BIND",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,54,"BIND",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,54,"BIND",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,55,"SELECT",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,55,"SELECT",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,55,"SELECT",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,56,"SELECT",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,56,"SELECT",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,56,"SELECT",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,54,"BIND",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,55,"SELECT",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.895 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,56,"SELECT",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,57,"PARSE",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.028 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,58,"BIND",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.023 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,59,"SELECT",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,60,"SELECT",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,57,"PARSE",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.028 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,58,"BIND",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,59,"SELECT",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,60,"SELECT",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,61,"PARSE",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,62,"BIND",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,63,"COMMIT",2026-12-24 06:28:21 UTC,9/38,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,61,"PARSE",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,62,"BIND",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"duration: 0.002 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,64,"COMMIT",2026-12-24 06:28:21 UTC,9/0,0,LOG,00000,"duration: 0.024 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,63,"COMMIT",2026-12-24 06:28:21 UTC,13/37,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.918 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,64,"COMMIT",2026-12-24 06:28:21 UTC,13/0,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.919 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,57,"PARSE",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.021 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,58,"BIND",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.019 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,59,"SELECT",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,60,"SELECT",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.919 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,57,"PARSE",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,58,"BIND",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,59,"SELECT",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,60,"SELECT",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,61,"PARSE",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,62,"BIND",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,63,"COMMIT",2026-12-24 06:28:21 UTC,14/43,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,64,"COMMIT",2026-12-24 06:28:21 UTC,14/0,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,61,"PARSE",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,62,"BIND",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,63,"COMMIT",2026-12-24 06:28:21 UTC,15/51,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.920 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,64,"COMMIT",2026-12-24 06:28:21 UTC,15/0,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,65,"PARSE",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,66,"BIND",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,67,"BEGIN",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,65,"PARSE",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,68,"BEGIN",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,66,"BIND",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,67,"BEGIN",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,68,"BEGIN",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,65,"PARSE",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,66,"BIND",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.002 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,67,"BEGIN",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,68,"BEGIN",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,65,"PARSE",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,66,"BIND",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.003 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,67,"BEGIN",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"execute <unnamed>: BEGIN;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,68,"BEGIN",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,69,"PARSE",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.022 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,70,"BIND",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.021 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,71,"SELECT",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,72,"SELECT",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,69,"PARSE",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,70,"BIND",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,71,"SELECT",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,72,"SELECT",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,69,"PARSE",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,69,"PARSE",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,70,"BIND",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,70,"BIND",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,71,"SELECT",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,71,"SELECT",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"execute <unnamed>: SELECT 1;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,72,"SELECT",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.953 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,72,"SELECT",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,73,"PARSE",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.034 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,74,"BIND",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.032 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,75,"SELECT",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,76,"SELECT",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,73,"PARSE",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.036 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,74,"BIND",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.015 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,75,"SELECT",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,76,"SELECT",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,77,"PARSE",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,77,"PARSE",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,78,"BIND",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,78,"BIND",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"duration: 0.005 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,79,"COMMIT",2026-12-24 06:28:21 UTC,13/38,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,79,"COMMIT",2026-12-24 06:28:21 UTC,9/39,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,80,"COMMIT",2026-12-24 06:28:21 UTC,13/0,0,LOG,00000,"duration: 0.018 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,80,"COMMIT",2026-12-24 06:28:21 UTC,9/0,0,LOG,00000,"duration: 0.037 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,73,"PARSE",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.022 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,74,"BIND",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,75,"SELECT",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,76,"SELECT",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.010 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,73,"PARSE",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.013 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,74,"BIND",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.011 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,75,"SELECT",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"execute <unnamed>: SELECT 2;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.974 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,76,"SELECT",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.009 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,77,"PARSE",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.008 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,78,"BIND",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"duration: 0.007 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,79,"COMMIT",2026-12-24 06:28:21 UTC,14/44,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,80,"COMMIT",2026-12-24 06:28:21 UTC,14/0,0,LOG,00000,"duration: 0.017 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,77,"PARSE",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.006 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,78,"BIND",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"duration: 0.004 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,79,"COMMIT",2026-12-24 06:28:21 UTC,15/52,0,LOG,00000,"execute <unnamed>: END;",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:21.975 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,80,"COMMIT",2026-12-24 06:28:21 UTC,15/0,0,LOG,00000,"duration: 0.014 ms",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:22.008 UTC,"app","postgres",57927,"127.0.0.1:54276",6b2cbb85.e247,81,"idle",2026-12-24 06:28:21 UTC,,0,LOG,00000,"disconnection: session time: 0:00:00.299 user=app database=postgres host=127.0.0.1 port=54276",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:22.010 UTC,"app","postgres",57929,"127.0.0.1:54279",6b2cbb85.e249,81,"idle",2026-12-24 06:28:21 UTC,,0,LOG,00000,"disconnection: session time: 0:00:00.295 user=app database=postgres host=127.0.0.1 port=54279",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:22.020 UTC,"app","postgres",57926,"127.0.0.1:54275",6b2cbb85.e246,81,"idle",2026-12-24 06:28:21 UTC,,0,LOG,00000,"disconnection: session time: 0:00:00.312 user=app database=postgres host=127.0.0.1 port=54275",,,,,,,,,"pgbench","client backend",,0
+2026-12-24 06:28:22.020 UTC,"app","postgres",57928,"127.0.0.1:54278",6b2cbb85.e248,81,"idle",2026-12-24 06:28:21 UTC,,0,LOG,00000,"disconnection: session time: 0:00:00.306 user=app database=postgres host=127.0.0.1 port=54278",,,,,,,,,"pgbench","client backend",,0
