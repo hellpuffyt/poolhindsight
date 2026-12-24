@@ -80,6 +80,30 @@ def test_removing_an_idle_gap():
     assert smallest(jobs(sessions, ("a", "b")), 0) == 1
 
 
+def test_the_named_size_is_enough_wherever_a_failure_really_began():
+    """The truth is anywhere between at once and the whole time since the line before."""
+    rng = random.Random(4)
+    missed = 0
+    for _ in range(300):
+        cautious, truth = [], []
+        for _ in range(12):
+            clock, a, b = rng.uniform(0, 5), [], []
+            while clock < 60:
+                gap, hold = rng.expovariate(1), rng.expovariate(5)
+                if rng.random() < 0.05:
+                    a.append((clock, gap + hold))
+                    real = rng.uniform(0, gap + hold)
+                    b.append((clock + gap + hold - real, real))
+                else:
+                    a.append((clock + gap, hold))
+                    b.append((clock + gap, hold))
+                clock += gap + hold
+            cautious.append(a)
+            truth.append(b)
+        missed += percentile(replay(truth, smallest(cautious, 0.05)), 99) > 0.05
+    assert missed == 0
+
+
 def test_percentile_is_the_nearest_rank():
     values = [float(n) for n in range(1, 101)]
     assert (percentile(values, 99), percentile(values, 95), percentile([5.0], 99)) == (99, 95, 5)

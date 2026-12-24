@@ -12,13 +12,17 @@ Job = tuple[float, float]  # when a transaction starts, and how long it holds a 
 
 
 def jobs(
-    sessions: Iterable[Iterable[Transaction]], without: Gap | None = None, no_idle: bool = False
+    sessions: Iterable[Iterable[Transaction]],
+    without: Gap | None = None,
+    no_idle: bool = False,
+    longest: bool = False,
 ) -> list[list[Job]]:
-    """Without one kind of idle gap, or without any."""
+    """Without one kind of idle gap, or without any. With longest, failures held as long as they can have."""
     return [
         [
-            (t.start, t.hold - sum(length for gap, length in t.gaps if no_idle or gap == without))
+            (start, t.start - start + t.hold - sum(s for gap, s in t.gaps if no_idle or gap == without))
             for t in session
+            for start in [min(t.start, t.earliest) if longest else t.start]
         ]
         for session in sessions
     ]

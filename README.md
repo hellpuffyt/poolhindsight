@@ -57,14 +57,15 @@ SELECT pg_rotate_logfile();                           -- start a new file, so th
 Run this query now, and again just before you stop:
 
 ```sql
-SELECT pid, state, now() - xact_start AS open_for, left(query, 60) AS query
+SELECT pid, usename, datname, state, now() - xact_start AS open_for, left(query, 60) AS query
 FROM pg_stat_activity
 WHERE backend_type = 'client backend' AND pid <> pg_backend_pid()
   AND xact_start < now() - interval '1 second';
 ```
 
 Each row is a transaction that the log shows only in part or not at all. It holds a connection, so add
-it to the answer, or record again when there is none.
+it to the answer for its user and database, or record again when there is none. One that you see both times
+counts once.
 
 To stop, run `SELECT pg_rotate_logfile();` again, and only then put your old settings back. Give the tool the
 `.csv` files from between the two rotations, in any order.
@@ -84,7 +85,8 @@ To stop, run `SELECT pg_rotate_logfile();` again, and only then put your old set
 | 0 | Every pool got an answer. |
 | 2 | At least one did not: the log is incomplete, damaged, in another format, or has no durations for that pool. |
 
-It refuses a log with missing statements or many timeouts, because every pool size would look too good:
+It refuses a log with missing statements, or with failures that could change the answer a lot, because a pool size
+would look too good:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/refusal-dark.png">
@@ -146,10 +148,11 @@ These are made-up workloads of 15 seconds on one laptop.
 - **One recording is one sample.** The next hour differs, and a size chosen on a few minutes often misses its
   target on the next few. The p99 covers the whole log, so a short burst can hide in it: look at the
   longest wait, and record the burst by itself.
-- **Failed statements have no duration in the log.** Outside a transaction, their time is unknown. Above 1% it gives
-  no size.
-- **It needs memory for each statement**, not for its text. 394,032 statements (81 MB of log) took 201 MB and 16
-  seconds on a busy laptop. Expect about 0.5 GB for a million.
+- **Failed statements have no duration in the log.** Outside a transaction block, it counts each one as long as it
+  can have been: back to the line before in its session. If quick failures would give a far smaller pool than long
+  ones, it names no size and shows both.
+- **It needs memory for each statement**, not for its text. 394,032 statements in transactions of four took
+  201 MB, and 400,000 single ones took 372 MB. Expect 0.5 to 1 GB for a million.
 
 ## Comparison with neighbours
 

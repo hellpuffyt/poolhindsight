@@ -11,12 +11,11 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .log import Log, LogError, Pool, read
-from .pool import Job, idle_gaps, jobs, peak, percentile, replay, smallest
+from .log import Gap, Log, LogError, Pool, read
+from .pool import idle_gaps, jobs, peak, percentile, replay, smallest
 
 STEPS = (1, 2, 3, 5, 8, 12, 20, 30, 50, 80, 120, 200, 300, 500, 800)
 UNLOGGED_LIMIT = 0.05
-UNKNOWN_LIMIT = 0.01  # more than this can hide the p99
 ENOUGH = 600, 1000  # seconds and transactions; docs/ENGINEERING_JOURNAL.md says why
 CAVEAT = (
     "This is a lower limit from one recording, not a setting. Leave room: in our test a p99 forecast "
@@ -26,7 +25,15 @@ CAVEAT = (
 COLOR = sys.stdout is not None and sys.stdout.isatty() and "NO_COLOR" not in os.environ
 
 
-def problems(pool: Pool, log: Log) -> list[str]:
+def failures(pool: Pool, args: argparse.Namespace) -> list[int]:
+    """The smallest pool if transactions that failed were quick, and if they held as long as they can have."""
+    return [
+        smallest(jobs(pool.sessions, longest=longest), args.p99 / 1000, args.keep_gaps)
+        for longest in (False, True)
+    ]
+
+
+def problems(pool: Pool, log: Log, args: argparse.Namespace) -> list[str]:
     """Reasons to think that the log leaves statements out."""
     found = [
         f"log_min_duration_statement changed at {time}. Give only files that Postgres began after it was 0."
@@ -41,11 +48,14 @@ def problems(pool: Pool, log: Log) -> list[str]:
             f"Postgres counted at least {pool.unlogged} transactions that are not in the log, "
             f"which has {pool.transactions}."
         )
-    if pool.unknown > UNKNOWN_LIMIT * pool.transactions:
-        found.append(
-            f"{pool.unknown:,} of {pool.transactions:,} transactions failed, for example by a timeout. "
-            "Postgres does not log how long they held a connection."
-        )
+    if pool.unknown:
+        quick, slow = failures(pool, args)
+        if slow > quick + max(quick, 2):  # the larger one is safe, but this far apart it says little
+            found.append(
+                f"{plural(pool.unknown, 'transaction')} failed, and the log does not say how long they ran. "
+                f"The smallest pool is {quick} if they were quick, and {slow} if they ran as long as "
+                "possible."
+            )
     if pool.no_end:
         found.append(f"{plural(pool.no_end, 'transaction')} began before the last one ended. Is it a sample?")
     if pool.lost_lines:
@@ -54,14 +64,15 @@ def problems(pool: Pool, log: Log) -> list[str]:
 
 
 def analyse(pool: Pool, log: Log, args: argparse.Namespace) -> dict[str, Any]:
-    recorded = jobs(pool.sessions)
+    recorded = jobs(pool.sessions, longest=True)  # all figures are on the safe side of failures
     target = args.p99 / 1000
-    doubts = problems(pool, log)
+    doubts = problems(pool, log, args)
 
-    def best_for(work: list[list[Job]]) -> int | None:
+    def best_for(gap: Gap | None = None, no_idle: bool = False) -> int | None:
+        work = jobs(pool.sessions, gap, no_idle, longest=True)
         return None if doubts else smallest(work, target, args.keep_gaps)
 
-    best = best_for(recorded)
+    best = best_for()
     most = peak(recorded)
     sizes = args.sizes or sorted(
         {s for s in STEPS if s < most} | {most} | ({max(1, best - 1), best} if best else set())
@@ -92,7 +103,7 @@ def analyse(pool: Pool, log: Log, args: argparse.Namespace) -> dict[str, Any]:
         "average": held / (end - start) if end > start else 0.0,
         "idle_share": sum(g[1] for g in gaps) / held if held else 0.0,
         "smallest": best,
-        "smallest_without_idle": best_for(jobs(pool.sessions, no_idle=True)),
+        "smallest_without_idle": best_for(no_idle=True),
         "sizes": table,
         "idle_gaps": [
             {
@@ -100,12 +111,14 @@ def analyse(pool: Pool, log: Log, args: argparse.Namespace) -> dict[str, Any]:
                 "before": gap[1],
                 "seconds": seconds,
                 "times": times,
-                "smallest_without": best_for(jobs(pool.sessions, gap)),
+                "smallest_without": best_for(gap),
             }
             for gap, seconds, times in gaps[: args.gaps]
             if seconds >= 0.01 * held  # less than that can be rounding of the log times
         ],
         "failed_statements": pool.failed,
+        "failures_of_unknown_length": pool.unknown,
+        "smallest_if_failures_were_quick": None if doubts else failures(pool, args)[0],
         "unfinished_transactions": pool.unfinished,
         "unlogged_transactions": pool.unlogged,
         "clock_steps_back": pool.backwards,
@@ -162,10 +175,12 @@ def show(result: dict[str, Any], target: float) -> None:
     notes = list(result["problems"])
     if result["unlogged_transactions"] and not any("counted" in note for note in notes):
         notes.append(f"{plural(result['unlogged_transactions'], 'transaction')} may be missing from the log.")
-    if result["failed_statements"]:
+    if result["failures_of_unknown_length"] and result["smallest"]:
         notes.append(
-            f"{plural(result['failed_statements'], 'statement')} failed. Postgres does not log how long "
-            "they ran, so real waits can be longer."
+            f"{plural(result['failures_of_unknown_length'], 'transaction')} failed, and the log does not say "
+            "how long they ran. They count as long as possible, back to the line before in their "
+            "session. If they "
+            f"were quick, the smallest pool is {result['smallest_if_failures_were_quick']}."
         )
     if result["unfinished_transactions"]:
         notes.append(
@@ -237,7 +252,7 @@ def run(args: argparse.Namespace) -> int:
         raise LogError(f"no {args.pool} in the log. It has: {', '.join(pool.name for pool in log.pools)}")
     silent = [name for name in log.silent if args.pool in (None, name)]
     incomplete = (
-        {} if args.allow_incomplete else {p.name: found for p in pools if (found := problems(p, log))}
+        {} if args.allow_incomplete else {p.name: found for p in pools if (found := problems(p, log, args))}
     )
     results = [analyse(pool, log, args) for pool in pools if pool.name not in incomplete]
     if args.json:

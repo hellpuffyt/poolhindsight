@@ -1,6 +1,7 @@
 """Rebuilds transactions from PostgreSQL csvlog files. docs/log.md explains the rules."""
 
 import csv
+import math
 import re
 import sys
 from collections.abc import Iterable, Iterator
@@ -46,6 +47,7 @@ class Transaction:
     last: str = ""
     known: bool = True  # False if a statement failed: Postgres does not log its duration
     gaps: list[tuple[Gap, float]] = field(default_factory=list)
+    earliest: float = math.inf  # when it can have started, if a failure hides the real start
 
     @property
     def hold(self) -> float:
@@ -156,34 +158,42 @@ def rows(path: Path) -> Iterator[list[str]]:
             raise LogError(f"{path}, line {reader.line_num}: broken or cut off ({error})") from None
 
 
+def seconds(stamp: str) -> float:
+    return (datetime.fromisoformat(stamp) - datetime(2000, 1, 1)).total_seconds()
+
+
 def read(paths: Iterable[Path]) -> Log:
     sessions: dict[tuple[str, str], list[Line]] = {}
-    refused, zones, last = 0, set(), float("-inf")
+    begins: dict[tuple[str, str], float] = {}
+    refused, zones, first, last = 0, set(), math.inf, -math.inf
     changed = []
     for path in paths:
         for row in rows(path):
             try:
                 stamp, zone = row[0].rsplit(" ", 1)
-                time = (datetime.fromisoformat(stamp) - datetime(2000, 1, 1)).total_seconds()
+                time = seconds(stamp)
+                begin = seconds(row[8].rsplit(" ", 1)[0]) if row[8] else -math.inf
                 number, counter = int(row[6]), int(row[9].rpartition("/")[2] or 0)
             except (ValueError, TypeError):
                 raise LogError(f"{path}: not a Postgres csvlog: {row[0]!r:.60}") from None
             zones.add(printable(zone))
-            last = max(last, time)
+            first, last = min(first, time), max(last, time)
             refused += row[12] == "53300"
             if row[13].startswith('parameter "log_min_duration_statement" '):
                 changed.append(printable(row[0]))
             if row[23] == "client backend" and row[1] and row[2]:
                 key = printable(f"{row[1]}@{row[2]}"), row[5]
+                begins[key] = begin
                 sessions.setdefault(key, []).append(parse(number, time, counter, row))
     if len(zones) > 1:
         raise LogError(f"the time zone changes inside the log ({', '.join(sorted(zones))})")
 
     pools: dict[str, Pool] = {}
-    for (name, _), lines in sessions.items():
+    for key, lines in sessions.items():
+        name = key[0]
         lines.sort(key=lambda line: line.number)
         pool = pools.setdefault(name, Pool(name))
-        if transactions := rebuild(lines, pool, last):
+        if transactions := rebuild(lines, pool, max(first, begins[key]), last):
             pool.sessions.append(transactions)
     for pool in pools.values():
         pool.sessions.sort(key=lambda session: session[0].start)
@@ -197,7 +207,7 @@ def read(paths: Iterable[Path]) -> Log:
     return Log(sorted(found, key=lambda pool: -pool.transactions), silent, refused, changed)
 
 
-def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
+def rebuild(lines: list[Line], pool: Pool, begin: float, log_end: float) -> list[Transaction]:
     """One session's transactions.
 
     Postgres numbers the transactions of a backend, and writes the number of the one that is open when
@@ -210,6 +220,7 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
     spent = 0  # transactions since then that were logged with 0
     jumps = False
     simple, text = True, NO_TEXT
+    since = begin  # a statement that fails now cannot have started before this
 
     def close() -> None:
         nonlocal current
@@ -239,6 +250,8 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
             elif line.tag in ("PARSE", "BIND"):
                 simple, text = False, printable(f"({line.tag})")  # log_statement=all has no text for these
             same = line.counter != 0 and line.counter == counter
+            if current and not current.known and line.tag in ("ROLLBACK", "COMMIT"):
+                current.explicit = True  # one string opened the block and failed
             if current and current.explicit and not same and text.upper().startswith(BEGIN):
                 pool.no_end += 1
                 close()
@@ -246,7 +259,7 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
                 current.add(line.time, duration, text)
                 if same:
                     current.explicit = current.explicit or simple or line.tag in BEGIN
-                    text = NO_TEXT
+                    text, since = NO_TEXT, line.time
                     continue
                 # An open transaction stays open until the client sends something. This line ended it.
                 close()
@@ -261,17 +274,19 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
                     close()
             counter, text = line.counter, NO_TEXT
         elif failed:
-            if current is None and line.severity != "ERROR":
+            inside = current is not None and (current.explicit or line.counter == counter)
+            if not inside and (not line.counter or line.tag in ("startup", "authentication")):
+                close()
                 continue  # the connection failed, not a statement
-            pool.failed += line.severity == "ERROR"
-            if current and (current.explicit or line.counter == counter):
+            pool.failed += 1
+            if current and inside:
                 current.end = max(current.end, line.time)
                 current.last = ""  # the time since the last statement was not idle, and is unknown
                 current.known = False
             else:
                 close()
                 pool.unknown += 1
-                current = Transaction(line.time, line.time, known=False)
+                current = Transaction(line.time, line.time, known=False, earliest=min(since, line.time))
                 counter = line.counter
             if line.severity != "ERROR" or line.tag == "COMMIT":
                 close()
@@ -281,6 +296,8 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
             close()
         elif line.text is not None:
             simple, text = line.simple, line.text
+        if line.duration is not None or failed or line.text is not None:
+            since = line.time
 
     if current and current.explicit:
         current.end = log_end

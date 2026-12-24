@@ -93,8 +93,8 @@ Then the tool stopped keeping whole messages. 394,032 statements (81 MB) took 20
 A reviewer tried to break the first version. It was right on complete logs of successful work, but too sure of
 itself elsewhere. Each finding became a test that failed first, in `tests/test_doubt.py`.
 
-- 200 statements cancelled after 5 seconds counted as 0 seconds, and the answer was a pool of 1. More than 1% of
-  such failures now gives no size: the unknown holds could be the whole p99.
+- 200 statements cancelled after 5 seconds counted as 0 seconds, and the answer was a pool of 1. The first
+  fix gave no size above 1% of such failures, which was wrong too. See section 8.
 - 10 connections that were busy before the recording began or after it ended were not seen. The log cannot show most of
   them. The recording steps now have a query for it, and every report says it.
 - The forecast error was in the README and not in the report. The reviewer drew sizes from random load like
@@ -111,7 +111,28 @@ repository keep the strict ones. On another set of new logs, 80 of 80 passed wit
 
 The recorder left its server running when it was interrupted. It now stops it.
 
-## 8. Left out
+## 8. After the second review
+
+The 1% limit looked only at the failures' own waits. But a failure holds a connection while it runs, and everybody
+else waits. In a log of 12 minutes with 60 queries a second, the reviewer had 0.2% cancelled after 30 seconds. The tool
+named a pool of 2, and 11 were needed.
+
+Two fixes were on the table. One refuses certain error codes, such as a timeout or a deadlock. It is smaller but not
+safe: any error can come at the end of a long statement, for example a serialization failure, a lost connection or a
+division by zero. So the other one was built. Failures count for the longest time that the log allows, back to the
+last statement of the session.
+
+- In our copy of that case, quick failures give a pool of 1 and long ones 10 (0.2%) or 25 (0.9%). No size is named.
+- Ordinary quick errors, 0.2% or 1% of the same load, move the answer by one or two connections. The larger size
+  is named, with a note. Refusing on any change would have blocked an answer at 0.05%.
+- In 300 random cases with the real start anywhere in the possible time, the named size always met its target.
+- A statement that ended with its connection was not counted at all. It is now. `tests/logs/terminated.csv` is a real one.
+- A block that opened and failed in one string lost the time to its `ROLLBACK`. That is fixed too.
+
+The forecasts in section 5 still hold: the three workloads were recorded again, and the first version and this one gave
+the same p99 for every pool size. PgBouncer was not measured again.
+
+## 9. Left out
 
 Live connections to a server, plain-text and JSON logs, MySQL, session pooling, changing settings, and any
 model of how queries speed up or slow down with fewer connections.

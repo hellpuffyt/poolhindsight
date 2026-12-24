@@ -38,7 +38,7 @@ def test_text_report():
 def test_values_are_not_printed():
     result = run(LOGS / "kinds.csv", "--gaps", "99", "--allow-incomplete")
     assert "secret" not in result.stdout and "UPDATE t SET v = v + ?" in result.stdout
-    assert "2 statements failed" in result.stdout
+    assert "1 transaction failed" in result.stdout
 
 
 @pytest.mark.parametrize("name", ["slow-only", "slow-only-overlap", "switched-on-later", "half-sampled"])

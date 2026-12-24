@@ -6,6 +6,7 @@
 It starts its own server on port 55471 in a temporary folder and removes it afterwards.
 """
 
+import contextlib
 import os
 import random
 import signal
@@ -158,6 +159,25 @@ def timeouts() -> None:
                 pass
 
 
+def terminated() -> None:
+    """Two connections of web ended by an administrator: one runs a query for 0.3 s, the other is idle."""
+    web = DSN.replace("user=app", "user=web")
+    busy, idle = psycopg.connect(web, autocommit=True), psycopg.connect(web, autocommit=True)
+    pids = [db.execute("SELECT pg_backend_pid()").fetchone()[0] for db in (busy, idle)]
+
+    def query() -> None:
+        with contextlib.suppress(psycopg.Error):
+            busy.execute("SELECT pg_sleep(5)")
+
+    thread = threading.Thread(target=query)
+    thread.start()
+    time.sleep(0.3)
+    with psycopg.connect(DSN, autocommit=True) as db:
+        for pid in pids:
+            db.execute(f"SELECT pg_terminate_backend({pid})")
+    thread.join()
+
+
 def switched(folder: Path) -> None:
     """Slow statements only, then every statement, in one file."""
     pgbench("simple", folder)
@@ -204,6 +224,7 @@ def main() -> None:
                 ("slow-only-overlap", {"log_min_duration_statement": "100"}, overlap),
                 ("switched-on-later", {"log_min_duration_statement": "250"}, lambda: switched(folder)),
                 ("timeouts", every, timeouts),
+                ("terminated", every, terminated),
                 ("duration-only", {"log_duration": "on"}, lambda: pgbench("simple", folder)),
                 ("statement-sampled", {"log_min_duration_sample": "0", "log_statement_sample_rate": "0.5"},
                  lambda: pgbench("simple", folder, 20)),

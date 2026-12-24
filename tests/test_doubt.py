@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -50,7 +51,7 @@ def test_timeouts_get_no_size(tmp_path):
     path = write(tmp_path / "log.csv", lines)
     result = run(path)
     assert result.returncode == 2 and "smallest" not in result.stdout
-    assert "200 of 1,600 transactions failed" in result.stderr
+    assert "200 transactions failed" in result.stderr
     result = run(path, "--allow-incomplete")
     assert result.returncode == 0 and "<-" not in result.stdout
     assert json.loads(run(path, "--allow-incomplete", "--json").stdout)["pools"][0]["smallest"] is None
@@ -58,13 +59,106 @@ def test_timeouts_get_no_size(tmp_path):
 
 def test_timeouts_recorded_on_a_real_server():
     result = run(LOGS / "timeouts.csv")
-    assert result.returncode == 2 and "failed" in result.stderr
+    assert result.returncode == 2  # every query of this small log is slow
+    (pool,) = read([LOGS / "timeouts.csv"]).pools
+    holds = [t.start - t.earliest for session in pool.sessions for t in session if not t.known]
+    assert len(holds) == pool.unknown == 20 and min(holds) > 0.19
 
 
 def test_a_few_failures_are_only_a_note(tmp_path):
     lines = [*busy(), (800.0, "t", 1, "SELECT", "ERROR", "division by zero")]
     result = run(write(tmp_path / "log.csv", lines))
-    assert result.returncode == 0 and "1 statement failed" in result.stdout
+    assert result.returncode == 0 and "1 transaction failed" in result.stdout
+
+
+def web(
+    failures: int, held: float, severity: str = "ERROR", text: str = "canceling statement"
+) -> list[tuple]:
+    """12 minutes with 60 queries a second from 20 sessions. Some more hold a connection and then fail."""
+    rng = random.Random(3)
+    lines = [
+        select(n / 60 + rng.random() / 60, f"s{n % 20}", ms=rng.uniform(0.5, 10)) for n in range(720 * 60)
+    ]
+    for n in range(failures):
+        start, session = rng.uniform(1, 720 - held), f"f{n}"
+        lines += [select(start, session), (start + held, session, 1, "SELECT", severity, text)]
+    return lines
+
+
+@pytest.mark.parametrize("failures", [86, 390])  # 0.2% and 0.9%
+def test_a_few_long_timeouts_get_no_size(tmp_path, failures):
+    """A failure of 30 s holds a connection all that time, and makes the others wait."""
+    result = run(write(tmp_path / "log.csv", web(failures, 30)))
+    assert result.returncode == 2 and "smallest" not in result.stdout
+    assert "The smallest pool is 1 if they were quick, and" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("severity", "text"),
+    [
+        ("ERROR", "could not serialize access due to concurrent update"),
+        ("ERROR", "division by zero"),  # in the last row of a long scan
+        ("FATAL", "terminating connection due to administrator command"),
+        ("FATAL", "connection to client lost"),
+    ],
+)
+def test_any_failure_can_be_long(tmp_path, severity, text):
+    result = run(write(tmp_path / "log.csv", web(86, 30, severity, text)))
+    assert result.returncode == 2 and "if they were quick" in result.stderr
+
+
+def test_a_line_in_the_middle_of_a_statement_is_not_its_start(tmp_path):
+    lines = web(86, 30)
+    lines += [
+        (t - 1, s, c, tag, "LOG", "process 1 still waiting")
+        for t, s, c, tag, level, _ in lines
+        if level == "ERROR"
+    ]
+    lines.sort(key=lambda line: line[0])
+    assert run(write(tmp_path / "log.csv", lines)).returncode == 2
+
+
+@pytest.mark.parametrize("share", [0.002, 0.01])
+def test_quick_errors_do_not_block_an_answer(tmp_path, share):
+    """Queries fail at once, in sessions that sent their last query a third of a second before."""
+    rng = random.Random(5)
+    lines = [
+        (*line[:2], 1, "SELECT", "ERROR", "duplicate key value") if rng.random() < share else line
+        for line in web(0, 1)
+    ]
+    result = run(write(tmp_path / "log.csv", lines))
+    assert result.returncode == 0 and "If they were quick, the smallest pool is 1" in " ".join(
+        result.stdout.split()
+    )
+    (row,) = [line.split() for line in result.stdout.splitlines() if "<- smallest" in line]
+    assert int(row[0]) in (2, 3), "named on the safe side"
+
+
+def test_a_new_connection_that_fails_at_once(tmp_path):
+    """Nothing came before the failure, but the log says when the session began."""
+    path = write(tmp_path / "log.csv", [*busy(), (650.0, "new", 1, "SELECT", "ERROR", "syntax error")])
+    path.write_text(path.read_text().replace("new,1,SELECT,,", "new,1,SELECT,2026-01-01 12:10:49 UTC,"))
+    (pool,) = read([path]).pools
+    (failure,) = pool.sessions[-1]
+    assert failure.start - failure.earliest == pytest.approx(1)
+
+
+def test_a_block_that_opens_and_fails_in_one_string(tmp_path):
+    lines = [
+        select(1, "s"),
+        (2, "s", 1, "SELECT", "ERROR", "division by zero"),
+        select(9, "s", sql="ROLLBACK"),
+    ]
+    (pool,) = read([write(tmp_path / "log.csv", lines)]).pools
+    assert [round(t.hold) for t in pool.sessions[0]] == [0, 7]
+
+
+def test_statements_ended_with_their_connection():
+    """Recorded: one session was terminated while it ran a query for 0.3 s, one while it was idle."""
+    (pool,) = [pool for pool in read([LOGS / "terminated.csv"]).pools if pool.name == "web@postgres"]
+    assert pool.unknown == 1
+    (failure,) = [t for session in pool.sessions for t in session if not t.known]
+    assert 0.25 < failure.start - failure.earliest < 5
 
 
 def test_a_failure_inside_a_block_has_a_known_hold(tmp_path):
