@@ -1,0 +1,151 @@
+# poolhindsight
+
+Your Postgres connection pool size is a guess, and nobody knows what a smaller one would have cost.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
+  <img src="docs/images/report-light.png" width="822" alt="poolhindsight examples/checkout.csv prints: 475 transactions from 17 sessions, 11 open at most, 98% of that time idle in transaction. A pool of 5 has a p99 wait of 288 ms, 8 has 47 ms, and 9 is the smallest with p99 up to 10 ms. Without the pause between SELECT FOR UPDATE and UPDATE orders, a pool of 2 would do.">
+</picture>
+
+poolhindsight reads a Postgres log, rebuilds every transaction in it and replays them against smaller
+pools. It shows how long each would have waited for a connection, and which pauses inside transactions
+cost you the most connections. In the picture, an app calls a payment service while a transaction is
+open. That one pause is the difference between a pool of 9 and a pool of 2.
+
+It only reads log files. It never connects to a database. If you have metrics and no log, use
+[poolsim](https://github.com/gregorian-09/poolsim).
+
+## Install
+
+You need Python 3.10 or later on macOS or Linux. There are no other dependencies. The package is not on PyPI.
+
+```sh
+git clone https://github.com/hellpuffyt/poolhindsight.git
+cd poolhindsight
+python3 -m venv .venv
+. .venv/bin/activate
+pip install .
+```
+
+## 60-second example
+
+The repository has a log of a small made-up shop, recorded on a real Postgres:
+
+```sh
+poolhindsight examples/checkout.csv
+```
+
+For your own server (Postgres 13 or later), log every statement for a while, best during a busy hour:
+
+```sql
+ALTER SYSTEM SET log_destination = 'csvlog';          -- needs logging_collector = on
+ALTER SYSTEM SET log_min_duration_statement = 0;      -- every statement with its duration
+ALTER SYSTEM SET log_disconnections = on;             -- shows when an abandoned transaction ended
+SELECT pg_reload_conf();
+```
+
+Then give it the `.csv` files, in any order. Write down your old settings first, and put them back
+afterwards. **Logging every statement costs disk and speed, and the log holds your data.** Try it on a
+test system first.
+
+| Option | Meaning |
+|---|---|
+| `--p99 MS` | The wait you accept for 99% of transactions. The default is 10. |
+| `--sizes 5,10,20` | Show these pool sizes. |
+| `--pool USER@DB` | Only this user and database. Each pair is a pool of its own, as in PgBouncer. |
+| `--gaps N` | How many pauses to list. The default is 3. |
+| `--keep-gaps` | For batch workers: a delayed transaction also delays the next one of its session. |
+| `--allow-incomplete` | Answer even if the log leaves statements out. |
+| `--json` | One JSON object. |
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Every pool got an answer. |
+| 2 | At least one did not: the log is incomplete, damaged or in another format. |
+
+It refuses a log with missing statements, because every pool size would look too good:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/refusal-dark.png">
+  <img src="docs/images/refusal-light.png" width="797" alt="poolhindsight on a log with slow statements only prints: the log is incomplete, so any pool size would look too good. The shortest statement in the log took 300.889 ms. Fast ones seem to be left out. Exit code 2.">
+</picture>
+
+## How it works
+
+Postgres numbers the transactions of each connection and writes that number on every csvlog line.
+poolhindsight uses it to see where a transaction starts and ends, for every driver and without reading
+your SQL. The same number shows when transactions are missing from the log.
+
+A transaction holds one connection from its first statement to its last, pauses included. The replay
+hands out N connections, first come first served. This is what PgBouncer does with
+`pool_mode = transaction`. A pause is idle time between two statements of one transaction. To find what
+it costs, the replay runs again without it.
+
+Values and comments are removed from the SQL in the report. [docs/log.md](docs/log.md) has the exact rules.
+
+## Is the forecast right?
+
+[bench/run.sh](bench/run.sh) records a workload on Postgres 17.11, makes the forecast, and then runs the same
+workload through a real PgBouncer 1.25.1, three times for each pool size. Waits in milliseconds:
+
+| Workload | Pool | Mean, forecast | Mean, measured | p99, forecast | p99, measured |
+|---|---|---|---|---|---|
+| Web requests | 6 | 673 | 694 to 707 | 1,310 | 1,352 to 1,480 |
+| Web requests | 8 | 401 | 421 to 428 | 816 | 804 to 858 |
+| Web requests | 10 | 99 | 94 to 132 | 473 | 426 to 527 |
+| Batch workers, `--keep-gaps` | 6 | 77 | 92 to 96 | 490 | 405 to 483 |
+| Batch workers, `--keep-gaps` | 8 | 12 | 9 to 12 | 147 | 138 to 174 |
+| Batch workers, `--keep-gaps` | 10 | 1 | 2 to 5 | 37 | 69 to 90 |
+| Web requests, a quarter lock the same row | 6 | 3,430 | 1,023 to 1,042 | 7,835 | 1,803 to 1,941 |
+| Web requests, a quarter lock the same row | 8 | 2,320 | 838 to 844 | 6,538 | 1,660 to 2,037 |
+| Web requests, a quarter lock the same row | 10 | 1,670 | 728 to 773 | 3,997 | 1,768 to 2,168 |
+
+- **Without shared locks it was close.** Large waits were within the spread of the runs or near it. Small ones
+  can come out too low: for the workers with a pool of 10, p99 was 37 ms in the forecast and 69 to 90 ms in reality. So do
+  not pick the smallest size with nothing to spare.
+- **With a row that everybody wants it was far too high**, 2 to 4 times. In the recording, transactions queued
+  for the row while holding a connection. With a smaller pool they queue outside instead.
+
+These are made-up workloads of 15 seconds on one laptop.
+
+## What it does not do
+
+- **It does not know how fast your queries would be with a smaller pool.** It keeps the recorded times.
+  Less competition for processors and locks often makes queries faster, so real waits can be shorter.
+- **It cannot see what never reached the log.** If your app already has a pool, its sessions are the
+  connections of that pool, and requests that queued in the app are missing. Connections that Postgres refused
+  are counted, but their work is unknown.
+- **It cannot prove that a log is complete.** It catches a duration threshold and most sampling. A
+  sampled log that has only autocommit statements of the simple protocol looks complete.
+- **It is about transaction pooling.** An app pool often holds a connection for a whole request, which
+  is longer. Features that need a session, such as `LISTEN` or temporary tables, are not checked.
+- **A log of a quiet hour says nothing about a busy one.** It replays what happened, and nothing else.
+- **Failed statements have no duration in the log.** It counts them and says so.
+
+## Comparison with neighbours
+
+Checked on 24 December 2026.
+
+| Tool | What it does | Difference |
+|---|---|---|
+| [poolsim](https://github.com/gregorian-09/poolsim) | Recommends pool sizes by simulation from metrics such as request rate and p95 | Much broader, and needs no statement log. It works from summary numbers, so bursts and pauses inside transactions have to be described to it. |
+| [pgreplay](https://github.com/laurenz/pgreplay) | Runs a Postgres log again on a real server | Measures the server. It does not try pool sizes. |
+| [pgBadger](https://github.com/darold/pgbadger) | Reports on queries, sessions and locks in a log | Shows what happened, with no "what if". |
+| [PgBouncer](https://www.pgbouncer.org/) `SHOW POOLS` | Shows clients waiting right now | Exact, for the one size you run. |
+
+If you already run PgBouncer, changing `default_pool_size` and watching `maxwait` is the better test.
+
+## Tests
+
+```sh
+pip install -e '.[dev]'
+pytest
+```
+
+The logs in `tests/logs` were recorded on a real Postgres with
+[tools/record_logs.py](tools/record_logs.py). The replay is also checked against the Erlang C formula of
+queueing theory.
+
+## Licence
+
+[MIT](LICENSE)
