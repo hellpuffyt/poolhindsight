@@ -90,6 +90,10 @@ class Log:
     refused: int
 
 
+def printable(text: str) -> str:
+    return "".join(c if c.isprintable() else "?" for c in text)
+
+
 @lru_cache(maxsize=4096)
 def shape(sql: str) -> str:
     """The statement without its values and comments, on one line and safe to print."""
@@ -100,7 +104,7 @@ def shape(sql: str) -> str:
 
     text = " ".join(LITERAL.sub(replace, sql).split())
     text = re.sub(r"\?(?:\s*,\s*\?)+", "?, ...", text)
-    return "".join(c if c.isprintable() else "?" for c in text).rstrip("; ") or "(empty)"
+    return printable(text).rstrip("; ") or "(empty)"
 
 
 def rows(path: Path) -> Iterator[list[str]]:
@@ -139,7 +143,7 @@ def read(paths: Iterable[Path]) -> Log:
             refused += row[12] == "53300"
             if row[23] == "client backend" and row[1] and row[2]:
                 line = Line(number, time, row[7], counter, row[11], row[13])
-                sessions.setdefault((f"{row[1]}@{row[2]}", row[5]), []).append(line)
+                sessions.setdefault((printable(f"{row[1]}@{row[2]}"), row[5]), []).append(line)
     if len(zones) > 1:
         raise LogError(f"the time zone changes inside the log ({', '.join(sorted(zones))})")
 
@@ -202,7 +206,7 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
             if match[3] is not None:
                 simple, text = bool(match[2]), shape(match[3])
             elif line.tag in ("PARSE", "BIND"):
-                simple, text = False, f"({line.tag})"  # log_statement=all has no text for these
+                simple, text = False, printable(f"({line.tag})")  # log_statement=all has no text for these
             same = line.counter != 0 and line.counter == counter
             if current and (same or current.explicit):
                 current.add(line.time, duration, text)

@@ -162,6 +162,14 @@ def test_a_cut_off_file(tmp_path):
             read([path])
 
 
+def test_names_cannot_control_the_terminal(tmp_path):
+    def change(row):
+        row[1] = "app\x1b[2J"
+        return row
+
+    assert read([edited(tmp_path, "overlap", change)]).pools[0].name == "app?[2J@postgres"
+
+
 def test_a_plain_text_log(tmp_path):
     path = tmp_path / "postgres.log"
     path.write_text("2026-12-24 06:00:00.000 UTC [1] LOG:  duration: 0.1 ms  statement: SELECT 1\n")
