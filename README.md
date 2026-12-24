@@ -4,7 +4,7 @@ Your Postgres connection pool size is a guess, and nobody knows what a smaller o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
-  <img src="docs/images/report-light.png" width="822" alt="poolhindsight examples/checkout.csv prints: 475 transactions from 17 sessions, 11 open at most, 98% of that time idle in transaction. A pool of 5 has a p99 wait of 288 ms, 8 has 47 ms, and 9 is the smallest with p99 up to 10 ms. Without the pause between SELECT FOR UPDATE and UPDATE orders, a pool of 2 would do.">
+  <img src="docs/images/report-light.png" width="822" alt="poolhindsight examples/checkout.csv prints: 475 transactions from 17 sessions, 11 open at most, 98% of that time idle in transaction. A pool of 5 has a p99 wait of 288 ms, 8 has 47 ms, and 9 is the smallest with p99 up to 10 ms. Without the pause between SELECT FOR UPDATE and UPDATE orders, a pool of 2 would do. It ends with: this is a lower limit from one recording, not a setting.">
 </picture>
 
 poolhindsight reads a Postgres log, rebuilds every transaction in it and replays them against smaller
@@ -35,10 +35,18 @@ The repository has a log of a small made-up shop, recorded on a real Postgres:
 poolhindsight examples/checkout.csv
 ```
 
-For your own server (Postgres 13 or later), log every statement for a while, best during a busy hour:
+## Record your own server
+
+You need Postgres 13 or later with `logging_collector = on`. Changing that one needs a restart.
+
+**Logging every statement costs speed and can fill the disk, and the log then holds your data, passwords
+included.** Try it on a test system first, watch the free space, and delete the log when you are done.
+
+Write down your old settings, then log every statement during a busy time, for 10 minutes or more:
 
 ```sql
-ALTER SYSTEM SET log_destination = 'csvlog';          -- needs logging_collector = on
+ALTER SYSTEM SET log_destination = 'csvlog';
+ALTER SYSTEM SET log_filename = 'postgresql-%Y-%m-%d_%H%M%S.log';  -- a new name for each file
 ALTER SYSTEM SET log_min_duration_statement = 0;      -- every statement with its duration
 ALTER SYSTEM SET log_disconnections = on;             -- shows when an abandoned transaction ended
 SELECT pg_reload_conf();
@@ -46,30 +54,41 @@ SELECT pg_sleep(1);
 SELECT pg_rotate_logfile();                           -- start a new file, so that it is complete
 ```
 
-When you have enough, run `SELECT pg_rotate_logfile();` again, and only then put your old settings back:
-write them down first. Give the tool the `.csv` files from between the two rotations, in any order. **Logging every statement costs disk and speed, and the log holds your data.** Try it on a
-test system first.
+Run this query now, and again just before you stop:
+
+```sql
+SELECT pid, state, now() - xact_start AS open_for, left(query, 60) AS query
+FROM pg_stat_activity
+WHERE backend_type = 'client backend' AND pid <> pg_backend_pid()
+  AND xact_start < now() - interval '1 second';
+```
+
+Each row is a transaction that the log shows only in part or not at all. It holds a connection, so add
+it to the answer, or record again when there is none.
+
+To stop, run `SELECT pg_rotate_logfile();` again, and only then put your old settings back. Give the tool the
+`.csv` files from between the two rotations, in any order.
 
 | Option | Meaning |
 |---|---|
 | `--p99 MS` | The wait you accept for 99% of transactions. The default is 10. |
-| `--sizes 5,10,20` | Show these pool sizes. |
+| `--sizes 5,10,20` | Show these pool sizes. The smallest one that is enough is still named below the table. |
 | `--pool USER@DB` | Only this user and database. Each pair is a pool of its own, as in PgBouncer. |
 | `--gaps N` | How many pauses to list. The default is 3. |
 | `--keep-gaps` | For batch workers: a delayed transaction also delays the next one of its session. |
-| `--allow-incomplete` | Answer even if the log leaves statements out. |
+| `--allow-incomplete` | Show the waits even if the log leaves things out, but no smallest size. |
 | `--json` | One JSON object. |
 
 | Exit code | Meaning |
 |---|---|
 | 0 | Every pool got an answer. |
-| 2 | At least one did not: the log is incomplete, damaged or in another format. |
+| 2 | At least one did not: the log is incomplete, damaged, in another format, or has no durations for that pool. |
 
-It refuses a log with missing statements, because every pool size would look too good:
+It refuses a log with missing statements or many timeouts, because every pool size would look too good:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/refusal-dark.png">
-  <img src="docs/images/refusal-light.png" width="797" alt="poolhindsight on a log with slow statements only prints: the log is incomplete, so any pool size would look too good. The shortest statement in the log took 300.889 ms. Fast ones seem to be left out. Exit code 2.">
+  <img src="docs/images/refusal-light.png" width="797" alt="poolhindsight on a log with slow statements only prints: the log is incomplete, so any pool size would look too good. The shortest statement in the log took 300.889 ms. Fast ones seem to be left out. Fix this and record again. Exit code 2.">
 </picture>
 
 ## How it works
@@ -83,7 +102,8 @@ hands out N connections, first come first served. This is what PgBouncer does wi
 `pool_mode = transaction`. A pause is idle time between two statements of one transaction. To find what
 it costs, the replay runs again without it.
 
-Values and comments are removed from the SQL in the report. [docs/log.md](docs/log.md) has the exact rules.
+Simple rules remove values and comments from the SQL in the report. They can miss something, so look before
+you share it. [docs/log.md](docs/log.md) has the exact rules.
 
 ## Is the forecast right?
 
@@ -104,7 +124,7 @@ workload through a real PgBouncer 1.25.1, three times for each pool size. Waits 
 
 - **Without shared locks it was close.** Large waits were within the spread of the runs or near it. Small ones
   can come out too low: for the workers with a pool of 10, p99 was 37 ms in the forecast and 69 to 90 ms in reality. So do
-  not pick the smallest size with nothing to spare.
+  not pick the smallest size with nothing to spare. The report says this too.
 - **With a row that everybody wants it was far too high**, 2 to 4 times. In the recording, transactions queued
   for the row while holding a connection. With a smaller pool they queue outside instead.
 
@@ -117,12 +137,19 @@ These are made-up workloads of 15 seconds on one laptop.
 - **It cannot see what never reached the log.** If your app already has a pool, its sessions are the
   connections of that pool, and requests that queued in the app are missing. Connections that Postgres refused
   are counted, but their work is unknown.
-- **It cannot prove that a log is complete.** It catches a duration threshold and most sampling. A
+- **It cannot prove that a log is complete.** It catches a duration threshold and often catches sampling. A
   sampled log that has only autocommit statements of the simple protocol looks complete.
 - **It is about transaction pooling.** An app pool often holds a connection for a whole request, which
   is longer. Features that need a session, such as `LISTEN` or temporary tables, are not checked.
-- **A log of a quiet hour says nothing about a busy one.** It replays what happened, and nothing else.
-- **Failed statements have no duration in the log.** It counts them and says so.
+- **It cannot see transactions that were open before the log began or still ran when it ended.** Ten busy
+  connections can look like one. The query above finds them.
+- **One recording is one sample.** The next hour differs, and a size chosen on a few minutes often misses its
+  target on the next few. The p99 covers the whole log, so a short burst can hide in it: look at the
+  longest wait, and record the burst by itself.
+- **Failed statements have no duration in the log.** Outside a transaction, their time is unknown. Above 1% it gives
+  no size.
+- **It needs memory for each statement**, not for its text. 394,032 statements (81 MB of log) took 201 MB and 16
+  seconds on a busy laptop. Expect about 0.5 GB for a million.
 
 ## Comparison with neighbours
 

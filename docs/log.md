@@ -40,11 +40,28 @@ time is missing, so writes that wait for a slow disk hold a connection a little 
 - More transactions than 5% of those logged are missing, going by the counter. `VACUUM`, `CREATE INDEX`,
   `CALL` and a few others use several numbers, so a jump after them is ignored.
 - `log_min_duration_statement` changed inside the log. The part before or after can lack statements.
+- More than 1% of the transactions failed with an unknown duration. Such a failure is a statement outside a
+  transaction block that did not log a `parse` or `bind` line first. A failure inside a block counts from its
+  `BEGIN`. More than 1% of unknown holds could hide the p99.
+- A `BEGIN` comes while the transaction before it is still open. Its `COMMIT` is missing, so the log is a sample.
 - Lines are missing inside a session, going by `session_line_num`.
 - A file is cut off, damaged, given twice, not a csvlog, or its time zone changes.
 
-`--allow-incomplete` turns the first four into notes. A real workload of slow queries only, all sent
+`--allow-incomplete` turns all but the last into notes, and shows the waits without a smallest size. A real workload of slow queries only, all sent
 without `BEGIN`, needs it.
+
+## What it only notes
+
+- A clock that goes back inside a session. The times around that moment are wrong.
+- A recording under 10 minutes or 1,000 transactions.
+- Transactions that never ended, and up to 1% of failures.
+
+## Not handled
+
+- A string such as `BEGIN; SELECT 1/0` opens a block and fails. The time to the `ROLLBACK` is lost, and the
+  transaction counts as a failure of unknown length.
+- A comment inside a comment, or a value without quotes other than a number or in `SET`, may be cut badly or
+  shown.
 
 ## Not counted
 
@@ -55,5 +72,7 @@ without `BEGIN`, needs it.
 
 `pools[]` has `pool`, `transactions`, `sessions`, `seconds`, `peak`, `average` (open at once), `idle_share`,
 `smallest`, `smallest_without_idle`, `sizes[]`, `idle_gaps[]`, `failed_statements`,
-`unfinished_transactions`, `unlogged_transactions` and `problems[]`. Waits end in `_ms`. A pool without an
+`unfinished_transactions`, `unlogged_transactions`, `clock_steps_back`, `short_recording` and `problems[]`.
+`smallest`, `smallest_without_idle` and `smallest_without` are `null` if there are `problems`. `caveat` is the text
+that ends every report. Waits end in `_ms`. A pool without an
 answer is under `incomplete` with the reasons, and pools without any duration are in `no_durations`.

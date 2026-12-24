@@ -68,7 +68,7 @@ def draw(lines, target, theme, scale=2, size=None):
             font=ImageFont.truetype(FONT, 36),
             fill=colors["2"],
         )
-        left, y = 62, 250
+        left, y = 62, 236
     for line in lines:
         x, color = left, colors["text"]
         for part in re.split(r"(\x1b\[[\d;]*m)", line):
@@ -95,8 +95,9 @@ def main():
             draw(lines, IMAGES / f"{name}-{theme}.png", theme)
     start = next(n for n, line in enumerate(shots["report"]) if "pool size" in line)
     end = next(n for n, line in enumerate(shots["report"]) if "Idle in transaction" in line)
-    lines = [shots["report"][0], "", *shots["report"][start:end]]
-    draw(lines, IMAGES / "social-preview.png", "dark", scale=1.4, size=(1280, 640))
+    caveat = next(n for n, line in enumerate(shots["report"]) if "lower limit" in line)
+    lines = [shots["report"][0], "", *shots["report"][start:end], *shots["report"][caveat:]]
+    draw(lines, IMAGES / "social-preview.png", "dark", scale=1.2, size=(1280, 640))
 
 
 if __name__ == "__main__":

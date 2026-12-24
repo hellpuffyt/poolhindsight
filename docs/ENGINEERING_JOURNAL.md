@@ -86,7 +86,29 @@ The recorded log is not a copy of the measured run: both have the noise of a sha
 A generated log of 157,484 statements (24 MB) took 7 seconds and 120 MB of memory on an Apple laptop that was busy
 with other work.
 
-## 7. Left out
+Then the tool stopped keeping whole messages. 394,032 statements (81 MB) took 201 MB of memory instead of 308.
+
+## 7. After an independent review
+
+A reviewer tried to break the first version. It was right on complete logs of successful work, but too sure of
+itself elsewhere. Each finding became a test that failed first, in `tests/test_doubt.py`.
+
+- 200 statements cancelled after 5 seconds counted as 0 seconds, and the answer was a pool of 1. More than 1% of
+  such failures now gives no size: the unknown holds could be the whole p99.
+- 10 connections that were busy before the recording began or after it ended were not seen. The log cannot show most of
+  them. The recording steps now have a query for it, and every report says it.
+- The forecast error was in the README and not in the report. The reviewer drew sizes from random load like
+  the example and tested them on a new sample. The target was missed in 22 of 40 cases after 12 seconds of
+  recording, 15 of 40 after 60, and 1 of 6 after 600. So the report always ends with a warning, and calls less than 10
+  minutes or 1,000 transactions short. At 1,000, the p99 still rests on 10 transactions.
+- `log_duration = on` alone gave "0% idle", half of the statements sampled passed, a pool without durations gave exit
+  code 0, and a crafted time zone reached the terminal. All fixed.
+
+The `live` job in CI records new logs on a shared runner. Under heavy load on a laptop, 7 of 80 tests failed there, all on
+upper time limits or on extra pauses. That job alone sets `TIMING_SLACK=10`, which loosens those limits. The logs in the
+repository keep the strict ones.
+
+## 8. Left out
 
 Live connections to a server, plain-text and JSON logs, MySQL, session pooling, changing settings, and any
 model of how queries speed up or slow down with fewer connections.
