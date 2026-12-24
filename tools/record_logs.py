@@ -145,6 +145,16 @@ def checkout() -> None:
         thread.join()
 
 
+def switched(folder: Path) -> None:
+    """Slow statements only, then every statement, in one file."""
+    pgbench("simple", folder)
+    with psycopg.connect(DSN, autocommit=True) as db:
+        db.execute("ALTER SYSTEM SET log_min_duration_statement = 0")
+        db.execute("SELECT pg_reload_conf()")
+    time.sleep(0.5)
+    pgbench("simple", folder)
+
+
 def pgbench(mode: str, folder: Path, count: int = 5) -> None:
     """4 clients, count transactions each, with 20 ms idle inside and 30 ms outside."""
     script = folder / "script.sql"
@@ -179,6 +189,7 @@ def main() -> None:
                 ("log-statement-all", text, lambda: pgbench("extended", folder)),
                 ("slow-only", {"log_min_duration_statement": "5"}, lambda: pgbench("simple", folder)),
                 ("slow-only-overlap", {"log_min_duration_statement": "100"}, overlap),
+                ("switched-on-later", {"log_min_duration_statement": "250"}, lambda: switched(folder)),
                 ("half-sampled", {**every, "log_min_duration_statement": "-1",
                                   "log_transaction_sample_rate": "0.5"},
                  lambda: pgbench("extended", folder, 20)),

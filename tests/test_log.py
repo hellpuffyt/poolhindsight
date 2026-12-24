@@ -191,6 +191,10 @@ def test_the_same_file_twice():
         ("SELECT $f$ it's $f$ /* user 7 */ IN (1, 2,3)", "SELECT ? IN (?, ...)"),
         ("SELECT 'never closed", "SELECT ?"),
         ("SELECT \x1b[31m", "SELECT ?[?"),
+        (
+            "UPDATE t SET a = a + -5, b = b - 5 WHERE c IN (-1, 2)",
+            "UPDATE t SET a = a + ?, b = b - ? WHERE c IN (?, ...)",
+        ),
         ("", "(empty)"),
     ],
 )

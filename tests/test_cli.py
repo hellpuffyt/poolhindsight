@@ -39,7 +39,7 @@ def test_values_are_not_printed():
     assert "2 statements failed" in result.stdout
 
 
-@pytest.mark.parametrize("name", ["slow-only", "slow-only-overlap", "half-sampled"])
+@pytest.mark.parametrize("name", ["slow-only", "slow-only-overlap", "switched-on-later", "half-sampled"])
 def test_an_incomplete_log_gets_no_answer(name):
     result = run(LOGS / f"{name}.csv")
     assert result.returncode == 2

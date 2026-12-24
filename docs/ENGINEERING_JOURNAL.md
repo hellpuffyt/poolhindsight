@@ -48,6 +48,8 @@ pgbench, on Postgres 17.11 (macOS) and 16 (Alpine Linux).
   short transactions got the same end. A session now never overlaps itself.
 - A log cut off inside its last line passed, because the rest still had 24 columns, as in Postgres 13. A file
   must now end with a line break.
+- The first README switched logging on and used the current file. Its older part, with slow statements only,
+  would have hidden waits. The steps now start a new file, and a changed setting inside a log is refused.
 - With `log_statement = all`, a pause was blamed on `BEGIN -> BEGIN`: the lines of `parse` and `bind` have no
   text there. They now say `(PARSE)`.
 

@@ -39,10 +39,11 @@ time is missing, so writes that wait for a slow disk hold a connection a little 
   `log_min_duration_statement` can have, apart from 0, is 1 ms. A log of slow statements only looks like this.
 - More transactions than 5% of those logged are missing, going by the counter. `VACUUM`, `CREATE INDEX`,
   `CALL` and a few others use several numbers, so a jump after them is ignored.
+- `log_min_duration_statement` changed inside the log. The part before or after can lack statements.
 - Lines are missing inside a session, going by `session_line_num`.
 - A file is cut off, damaged, given twice, not a csvlog, or its time zone changes.
 
-`--allow-incomplete` turns the first three into notes. A real workload of slow queries only, all sent
+`--allow-incomplete` turns the first four into notes. A real workload of slow queries only, all sent
 without `BEGIN`, needs it.
 
 ## Not counted

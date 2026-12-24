@@ -42,10 +42,12 @@ ALTER SYSTEM SET log_destination = 'csvlog';          -- needs logging_collector
 ALTER SYSTEM SET log_min_duration_statement = 0;      -- every statement with its duration
 ALTER SYSTEM SET log_disconnections = on;             -- shows when an abandoned transaction ended
 SELECT pg_reload_conf();
+SELECT pg_sleep(1);
+SELECT pg_rotate_logfile();                           -- start a new file, so that it is complete
 ```
 
-Then give it the `.csv` files, in any order. Write down your old settings first, and put them back
-afterwards. **Logging every statement costs disk and speed, and the log holds your data.** Try it on a
+When you have enough, run `SELECT pg_rotate_logfile();` again, and only then put your old settings back:
+write them down first. Give the tool the `.csv` files from between the two rotations, in any order. **Logging every statement costs disk and speed, and the log holds your data.** Try it on a
 test system first.
 
 | Option | Meaning |

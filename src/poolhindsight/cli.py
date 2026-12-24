@@ -18,9 +18,12 @@ UNLOGGED_LIMIT = 0.05
 COLOR = sys.stdout.isatty() and "NO_COLOR" not in os.environ
 
 
-def problems(pool: Pool) -> list[str]:
+def problems(pool: Pool, log: Log) -> list[str]:
     """Reasons to think that the log leaves statements out."""
-    found = []
+    found = [
+        f"log_min_duration_statement changed at {time}. Give only files that Postgres began after it was 0."
+        for time in log.changed
+    ]
     if pool.shortest >= 1:
         found.append(
             f"The shortest statement in the log took {pool.shortest:.3f} ms. Fast ones seem to be left out."
@@ -35,7 +38,7 @@ def problems(pool: Pool) -> list[str]:
     return found
 
 
-def analyse(pool: Pool, args: argparse.Namespace) -> dict[str, Any]:
+def analyse(pool: Pool, log: Log, args: argparse.Namespace) -> dict[str, Any]:
     recorded = jobs(pool.sessions)
     target = args.p99 / 1000
     best = smallest(recorded, target, args.keep_gaps)
@@ -83,7 +86,7 @@ def analyse(pool: Pool, args: argparse.Namespace) -> dict[str, Any]:
         "failed_statements": pool.failed,
         "unfinished_transactions": pool.unfinished,
         "unlogged_transactions": pool.unlogged,
-        "problems": problems(pool),
+        "problems": problems(pool, log),
     }
 
 
@@ -193,8 +196,10 @@ def run(args: argparse.Namespace) -> int:
     pools = [pool for pool in log.pools if args.pool in (None, pool.name)]
     if not pools:
         raise LogError(f"no {args.pool} in the log. It has: {', '.join(pool.name for pool in log.pools)}")
-    incomplete = {} if args.allow_incomplete else {p.name: found for p in pools if (found := problems(p))}
-    results = [analyse(pool, args) for pool in pools if pool.name not in incomplete]
+    incomplete = (
+        {} if args.allow_incomplete else {p.name: found for p in pools if (found := problems(p, log))}
+    )
+    results = [analyse(pool, log, args) for pool in pools if pool.name not in incomplete]
     if args.json:
         report = {
             "p99_ms": args.p99,

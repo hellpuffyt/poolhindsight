@@ -88,6 +88,7 @@ class Log:
     pools: list[Pool]
     silent: list[str]  # pools with sessions but without one statement duration
     refused: int
+    changed: list[str]  # when the server's log_min_duration_statement changed
 
 
 def printable(text: str) -> str:
@@ -103,6 +104,7 @@ def shape(sql: str) -> str:
         return found if found[0] == '"' else " " if found[:2] in ("/*", "--") else "?"
 
     text = " ".join(LITERAL.sub(replace, sql).split())
+    text = re.sub(r"([-+*/=<>(,] ?)-\?", r"\1?", text)  # a minus sign belongs to the value
     text = re.sub(r"\?(?:\s*,\s*\?)+", "?, ...", text)
     return printable(text).rstrip("; ") or "(empty)"
 
@@ -130,6 +132,7 @@ def rows(path: Path) -> Iterator[list[str]]:
 def read(paths: Iterable[Path]) -> Log:
     sessions: dict[tuple[str, str], list[Line]] = {}
     refused, zones, last = 0, set(), float("-inf")
+    changed = []
     for path in paths:
         for row in rows(path):
             try:
@@ -141,6 +144,8 @@ def read(paths: Iterable[Path]) -> Log:
             zones.add(zone)
             last = max(last, time)
             refused += row[12] == "53300"
+            if row[13].startswith('parameter "log_min_duration_statement" '):
+                changed.append(row[0])
             if row[23] == "client backend" and row[1] and row[2]:
                 line = Line(number, time, row[7], counter, row[11], row[13])
                 sessions.setdefault((printable(f"{row[1]}@{row[2]}"), row[5]), []).append(line)
@@ -162,7 +167,7 @@ def read(paths: Iterable[Path]) -> Log:
             "and English messages (lc_messages = 'C')"
         )
     silent = [name for name, pool in pools.items() if pool not in found]
-    return Log(sorted(found, key=lambda pool: -pool.transactions), silent, refused)
+    return Log(sorted(found, key=lambda pool: -pool.transactions), silent, refused, changed)
 
 
 def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
