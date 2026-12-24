@@ -1,0 +1,23 @@
+name: Wrong or missing answer
+description: poolhindsight read a log wrongly, refused a good one, or failed
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of poolhindsight --json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and how do you know?
+      description: A few log lines help most. Replace names and values first.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Postgres version, driver, and any pool in front of it
+    validations:
+      required: true
