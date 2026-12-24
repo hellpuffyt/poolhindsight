@@ -106,7 +106,10 @@ itself elsewhere. Each finding became a test that failed first, in `tests/test_d
 
 The `live` job in CI records new logs on a shared runner. Under heavy load on a laptop, 7 of 80 tests failed there, all on
 upper time limits or on extra pauses. That job alone sets `TIMING_SLACK=10`, which loosens those limits. The logs in the
-repository keep the strict ones.
+repository keep the strict ones. On another set of new logs, 80 of 80 passed with it and 78 without, at a load of about
+60 on 10 cores. The job itself has not run on GitHub yet.
+
+The recorder left its server running when it was interrupted. It now stops it.
 
 ## 8. Left out
 

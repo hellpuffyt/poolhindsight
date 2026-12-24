@@ -8,7 +8,9 @@ It starts its own server on port 55471 in a temporary folder and removes it afte
 
 import os
 import random
+import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -185,8 +187,8 @@ def main() -> None:
         subprocess.run(["initdb", "-D", data, "-U", "app", "-A", "trust"], **run)
         with (data / "postgresql.conf").open("a") as file:
             file.write(CONFIG)
-        subprocess.run(["pg_ctl", "-D", data, "-w", "-l", folder / "start.log", "start"], **run)
         try:
+            subprocess.run(["pg_ctl", "-D", data, "-w", "-l", folder / "start.log", "start"], **run)
             with psycopg.connect(DSN, autocommit=True) as db:
                 db.execute("CREATE ROLE web LOGIN")
             for log, settings, work in (
@@ -225,7 +227,13 @@ def main() -> None:
                 (target / f"{log}.csv").write_bytes(newest.read_bytes())
                 print(log, newest.stat().st_size, "bytes")
         finally:
-            subprocess.run(["pg_ctl", "-D", data, "-m", "immediate", "stop"], **run)
+            subprocess.run(["pg_ctl", "-D", data, "-m", "immediate", "stop"], **{**run, "check": False})
 
 
+def interrupted(*_: object) -> None:
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)  # a second one must not stop the clean-up
+    sys.exit(1)
+
+
+signal.signal(signal.SIGTERM, interrupted)
 main()
