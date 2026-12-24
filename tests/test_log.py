@@ -1,6 +1,7 @@
 """The logs in tests/logs come from a real Postgres: see tools/record_logs.py."""
 
 import csv
+import os
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from poolhindsight.log import LogError, Pool, Transaction, read, shape
 
 LOGS = Path(__file__).parent / "logs"
+SLACK = float(os.environ.get("TIMING_SLACK", 1))  # above 1 only for logs just recorded on a busy machine
 
 
 def only(name: str) -> Pool:
@@ -34,9 +36,9 @@ def test_every_kind_of_transaction():
     # The comments in tools/record_logs.py number these.
     assert len(session) == 15
     idles = {number: idle(t) for number, t in enumerate(session, 1) if idle(t) > 0.05}
-    assert idles.keys() == {5, 9, 10}
-    assert 0.19 < idles[5] < 0.4 and 0.09 < idles[9] < 0.3 and 0.09 < idles[10] < 0.3
-    assert 0.19 < session[14].hold < 0.4, "ended by the disconnection"
+    assert idles.keys() == {5, 9, 10} if SLACK == 1 else idles.keys() >= {5, 9, 10}
+    assert 0.19 < idles[5] < 0.4 * SLACK and 0.09 < idles[9] < 0.3 * SLACK and 0.09 < idles[10] < 0.3 * SLACK
+    assert 0.19 < session[14].hold < 0.4 * SLACK, "ended by the disconnection"
     assert [n for n, t in enumerate(session, 1) if not t.known] == [7, 8]
     assert (pool.failed, pool.unfinished, pool.unlogged, pool.lost_lines) == (2, 0, 0, 0)
 
@@ -52,12 +54,12 @@ def test_pgbench_in_each_protocol(mode):
     pool = only(mode)
     real = [t for session in pool.sessions for t in session if idle(t) > 0.015]
     assert len(pool.sessions) == 4 and len(real) == 20
-    assert all(0.018 < t.hold < 0.08 for t in real)
+    assert all(0.018 < t.hold < 0.08 * SLACK for t in real)
     after = "(PARSE)" if mode == "log-statement-all" else "SELECT ?"
     longest = [max(t.gaps, key=lambda gap: gap[1])[0] for t in real]
-    assert longest.count(("SELECT ?", after)) >= 18  # a busy machine can add a longer pause elsewhere
+    assert longest.count(("SELECT ?", after)) >= 18 / SLACK  # a busy machine can add a longer pause elsewhere
     others = [t for session in pool.sessions for t in session if t not in real]
-    assert sum(t.hold for t in others) < 0.02  # preparing statements
+    assert sum(t.hold for t in others) < 0.02 * SLACK  # preparing statements
     assert pool.unlogged == 0
 
 

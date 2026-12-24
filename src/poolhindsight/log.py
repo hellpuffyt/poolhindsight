@@ -2,6 +2,7 @@
 
 import csv
 import re
+import sys
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -10,7 +11,7 @@ from itertools import pairwise
 from pathlib import Path
 
 DURATION = re.compile(
-    r"duration: (\d+\.\d+) ms(?:  (?:(statement)|parse|bind|execute|fastpath)(?(2)|.*?): (.*))?", re.S
+    r"duration: (\d{1,12}\.\d+) ms(?:  (?:(statement)|parse|bind|execute|fastpath)(?(2)|.*?): (.*))?", re.S
 )
 # With log_statement=all the text is on its own line, and the duration line has only the number.
 TEXT = re.compile(r"(?:(statement)|execute)(?(1)|.*?): (.*)", re.S)
@@ -20,11 +21,14 @@ LITERAL = re.compile(
     |\b[eE]'(?:[^'\\]|\\.|'')*(?:'|$)
     |'(?:[^']|'')*(?:'|$)
     |\$(\w*)\$.*?(?:\$\1\$|$)
-    |\$\d+|(?<![\w.])\d[\w.]*""",
+    |\$\d+|(?<![\w.])\.?\d[\w.]*""",
     re.S | re.X,
 )
 # These run several transactions in one statement, so the transaction counter may jump.
 MANY = ("VACUUM", "ANALYZE", "CREATE INDEX", "DROP INDEX", "REINDEX", "CLUSTER", "CALL", "DO", "ALTER")
+
+BEGIN = ("BEGIN", "START TRANSACTION")
+NO_TEXT = "(text not logged)"
 
 Gap = tuple[str, str]
 
@@ -40,7 +44,7 @@ class Transaction:
     explicit: bool = False
     busy: float = 0.0
     last: str = ""
-    known: bool = True  # False after a failed statement, whose duration Postgres does not log
+    known: bool = True  # False if a statement failed: Postgres does not log its duration
     gaps: list[tuple[Gap, float]] = field(default_factory=list)
 
     @property
@@ -63,7 +67,10 @@ class Pool:
     name: str
     sessions: list[list[Transaction]] = field(default_factory=list)
     shortest: float = float("inf")  # shortest statement, in milliseconds
-    failed: int = 0
+    failed: int = 0  # statements
+    unknown: int = 0  # transactions with a failure and no known start
+    no_end: int = 0  # open transactions with another BEGIN after them
+    backwards: int = 0  # lines with an earlier time than the line before
     unfinished: int = 0
     lost_lines: int = 0
     unlogged: int = 0  # transactions that the counter shows and the log does not
@@ -73,14 +80,32 @@ class Pool:
         return sum(map(len, self.sessions))
 
 
-@dataclass
+@dataclass(slots=True)
 class Line:
+    """What is kept of a log line. The whole message would take far more memory."""
+
     number: int
     time: float
     tag: str
     counter: int
     severity: str
-    message: str
+    duration: float | None = None  # milliseconds
+    text: str | None = None
+    simple: bool = False  # sent with the simple protocol; only known if there is a text
+    disconnected: bool = False
+
+
+def parse(number: int, time: float, counter: int, row: list[str]) -> Line:
+    line = Line(number, time, sys.intern(row[7]), counter, sys.intern(row[11]))
+    if line.severity == "LOG":
+        if match := DURATION.fullmatch(row[13]):
+            line.duration = float(match[1])
+        else:
+            match = TEXT.fullmatch(row[13])
+            line.disconnected = row[13].startswith("disconnection: ")
+        if match and match[match.re.groups] is not None:
+            line.simple, line.text = match[match.re.groups - 1] is not None, shape(match[match.re.groups])
+    return line
 
 
 @dataclass
@@ -104,9 +129,11 @@ def shape(sql: str) -> str:
         return found if found[0] == '"' else " " if found[:2] in ("/*", "--") else "?"
 
     text = " ".join(LITERAL.sub(replace, sql).split())
+    text = re.sub(r"^.*\*/", "?", text)  # what is left of a comment inside a comment
+    text = re.sub(r"^(SET (?:SESSION |LOCAL )?[\w.]+ ?(?:=|TO)).*", r"\1 ?", text, flags=re.I)
     text = re.sub(r"([-+*/=<>(,] ?)-\?", r"\1?", text)  # a minus sign belongs to the value
     text = re.sub(r"\?(?:\s*,\s*\?)+", "?, ...", text)
-    return printable(text).rstrip("; ") or "(empty)"
+    return sys.intern(printable(text).rstrip("; ") or "(empty)")
 
 
 def rows(path: Path) -> Iterator[list[str]]:
@@ -139,16 +166,16 @@ def read(paths: Iterable[Path]) -> Log:
                 stamp, zone = row[0].rsplit(" ", 1)
                 time = (datetime.fromisoformat(stamp) - datetime(2000, 1, 1)).total_seconds()
                 number, counter = int(row[6]), int(row[9].rpartition("/")[2] or 0)
-            except ValueError:
+            except (ValueError, TypeError):
                 raise LogError(f"{path}: not a Postgres csvlog: {row[0]!r:.60}") from None
-            zones.add(zone)
+            zones.add(printable(zone))
             last = max(last, time)
             refused += row[12] == "53300"
             if row[13].startswith('parameter "log_min_duration_statement" '):
-                changed.append(row[0])
+                changed.append(printable(row[0]))
             if row[23] == "client backend" and row[1] and row[2]:
-                line = Line(number, time, row[7], counter, row[11], row[13])
-                sessions.setdefault((printable(f"{row[1]}@{row[2]}"), row[5]), []).append(line)
+                key = printable(f"{row[1]}@{row[2]}"), row[5]
+                sessions.setdefault(key, []).append(parse(number, time, counter, row))
     if len(zones) > 1:
         raise LogError(f"the time zone changes inside the log ({', '.join(sorted(zones))})")
 
@@ -182,7 +209,7 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
     seen = 0  # last number seen
     spent = 0  # transactions since then that were logged with 0
     jumps = False
-    simple, text = True, ""
+    simple, text = True, NO_TEXT
 
     def close() -> None:
         nonlocal current
@@ -195,30 +222,31 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
             if line.number == before.number:
                 raise LogError("the same log line appears twice. Was one file given twice?")
             pool.lost_lines += line.number - before.number - 1
+            pool.backwards += line.time < before.time
         failed = line.severity in ("ERROR", "FATAL", "PANIC")
-        match = DURATION.fullmatch(line.message) if line.severity == "LOG" else None
 
-        if (match or failed) and line.counter and line.counter != seen:
+        if (line.duration is not None or failed) and line.counter and line.counter != seen:
             if seen and not jumps:
                 pool.unlogged += max(0, line.counter - seen - 1 - spent)
             seen, spent, jumps = line.counter, 0, False
         jumps = jumps or line.tag.startswith(MANY)
 
-        if match:
-            duration = float(match[1])
-            pool.shortest = min(pool.shortest, duration)
-            duration /= 1000
-            if match[3] is not None:
-                simple, text = bool(match[2]), shape(match[3])
+        if line.duration is not None:
+            pool.shortest = min(pool.shortest, line.duration)
+            duration = line.duration / 1000
+            if line.text is not None:
+                simple, text = line.simple, line.text
             elif line.tag in ("PARSE", "BIND"):
                 simple, text = False, printable(f"({line.tag})")  # log_statement=all has no text for these
             same = line.counter != 0 and line.counter == counter
+            if current and current.explicit and not same and text.upper().startswith(BEGIN):
+                pool.no_end += 1
+                close()
             if current and (same or current.explicit):
                 current.add(line.time, duration, text)
                 if same:
-                    current.explicit = (
-                        current.explicit or simple or line.tag in ("BEGIN", "START TRANSACTION")
-                    )
+                    current.explicit = current.explicit or simple or line.tag in BEGIN
+                    text = NO_TEXT
                     continue
                 # An open transaction stays open until the client sends something. This line ended it.
                 close()
@@ -228,12 +256,10 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
                 close()
                 spent += line.counter == 0
                 current = Transaction(line.time - duration, line.time, busy=duration, last=text)
-                current.explicit = line.counter != 0 and (
-                    simple or line.tag in ("BEGIN", "START TRANSACTION")
-                )
+                current.explicit = line.counter != 0 and (simple or line.tag in BEGIN)
                 if not line.counter:
                     close()
-            counter = line.counter
+            counter, text = line.counter, NO_TEXT
         elif failed:
             if current is None and line.severity != "ERROR":
                 continue  # the connection failed, not a statement
@@ -244,16 +270,17 @@ def rebuild(lines: list[Line], pool: Pool, log_end: float) -> list[Transaction]:
                 current.known = False
             else:
                 close()
+                pool.unknown += 1
                 current = Transaction(line.time, line.time, known=False)
                 counter = line.counter
             if line.severity != "ERROR" or line.tag == "COMMIT":
                 close()
-        elif line.message.startswith("disconnection: "):
+        elif line.disconnected:
             if current and current.explicit:
                 current.end = max(current.end, line.time)
             close()
-        elif line.severity == "LOG" and (match := TEXT.fullmatch(line.message)):
-            simple, text = bool(match[1]), shape(match[2])
+        elif line.text is not None:
+            simple, text = line.simple, line.text
 
     if current and current.explicit:
         current.end = log_end

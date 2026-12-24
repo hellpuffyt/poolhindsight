@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -6,6 +7,7 @@ from pathlib import Path
 import pytest
 
 LOGS = Path(__file__).parent / "logs"
+SLACK = float(os.environ.get("TIMING_SLACK", 1))
 
 
 def run(*args: object) -> subprocess.CompletedProcess[str]:
@@ -21,7 +23,7 @@ def test_three_overlapping_transactions():
     (pool,) = json.loads(result.stdout)["pools"]
     assert (pool["transactions"], pool["peak"], pool["smallest"]) == (3, 3, 3)
     assert [row["size"] for row in pool["sizes"]] == [1, 2, 3]
-    assert [row["max_ms"] for row in pool["sizes"]] == pytest.approx([400, 100, 0], abs=25)
+    assert [row["max_ms"] for row in pool["sizes"]] == pytest.approx([400, 100, 0], abs=25 * SLACK)
     assert pool["idle_share"] < 0.1
 
 
@@ -34,7 +36,7 @@ def test_text_report():
 
 
 def test_values_are_not_printed():
-    result = run(LOGS / "kinds.csv", "--gaps", "99")
+    result = run(LOGS / "kinds.csv", "--gaps", "99", "--allow-incomplete")
     assert "secret" not in result.stdout and "UPDATE t SET v = v + ?" in result.stdout
     assert "2 statements failed" in result.stdout
 

@@ -145,6 +145,17 @@ def checkout() -> None:
         thread.join()
 
 
+def timeouts() -> None:
+    """20 statements outside a transaction, each cancelled after 0.2 s."""
+    with psycopg.connect(DSN, autocommit=True) as db:
+        db.execute("SET statement_timeout = 200")
+        for _ in range(20):
+            try:
+                db.execute("SELECT pg_sleep(5)")
+            except psycopg.errors.QueryCanceled:
+                pass
+
+
 def switched(folder: Path) -> None:
     """Slow statements only, then every statement, in one file."""
     pgbench("simple", folder)
@@ -190,6 +201,10 @@ def main() -> None:
                 ("slow-only", {"log_min_duration_statement": "5"}, lambda: pgbench("simple", folder)),
                 ("slow-only-overlap", {"log_min_duration_statement": "100"}, overlap),
                 ("switched-on-later", {"log_min_duration_statement": "250"}, lambda: switched(folder)),
+                ("timeouts", every, timeouts),
+                ("duration-only", {"log_duration": "on"}, lambda: pgbench("simple", folder)),
+                ("statement-sampled", {"log_min_duration_sample": "0", "log_statement_sample_rate": "0.5"},
+                 lambda: pgbench("simple", folder, 20)),
                 ("half-sampled", {**every, "log_min_duration_statement": "-1",
                                   "log_transaction_sample_rate": "0.5"},
                  lambda: pgbench("extended", folder, 20)),

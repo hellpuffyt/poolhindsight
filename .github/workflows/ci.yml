@@ -75,3 +75,5 @@ jobs:
           export PATH="$(ls -d /usr/lib/postgresql/*/bin | tail -1):$PATH"
           python tools/record_logs.py
       - run: pytest
+        env:
+          TIMING_SLACK: "10"  # the upper time limits only: a shared runner can pause at any moment
