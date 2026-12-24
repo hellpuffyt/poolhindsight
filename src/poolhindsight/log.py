@@ -95,10 +95,11 @@ class Line:
     text: str | None = None
     simple: bool = False  # sent with the simple protocol; only known if there is a text
     disconnected: bool = False
+    aborted: bool = False  # refused because the block it is in has failed
 
 
 def parse(number: int, time: float, counter: int, row: list[str]) -> Line:
-    line = Line(number, time, sys.intern(row[7]), counter, sys.intern(row[11]))
+    line = Line(number, time, sys.intern(row[7]), counter, sys.intern(row[11]), aborted=row[12] == "25P02")
     if line.severity == "LOG":
         if match := DURATION.fullmatch(row[13]):
             line.duration = float(match[1])
@@ -274,6 +275,8 @@ def rebuild(lines: list[Line], pool: Pool, begin: float, log_end: float) -> list
                     close()
             counter, text = line.counter, NO_TEXT
         elif failed:
+            if current and not current.known and line.aborted:
+                current.explicit = True  # these lines have the number 0, but the block is still open
             inside = current is not None and (current.explicit or line.counter == counter)
             if not inside and (not line.counter or line.tag in ("startup", "authentication")):
                 close()

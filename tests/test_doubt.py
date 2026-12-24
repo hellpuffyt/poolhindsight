@@ -30,7 +30,8 @@ def write(path: Path, lines: list[tuple], zone: str = "UTC") -> Path:
                 f"2026-01-01 {12 + int(time // 3600):02}:{int(time // 60 % 60):02}:{time % 60:06.3f} {zone}"
             )
             row = [stamp, "app", "shop", 1, "", session, numbers[session], tag, "", f"1/{counter}", 0]
-            row += [severity, "00000", message, *[""] * 9, "client backend", "", 0]
+            code = "25P02" if "transaction is aborted" in message else "00000"
+            row += [severity, code, message, *[""] * 9, "client backend", "", 0]
             csv.writer(file).writerow(row)
     return path
 
@@ -141,6 +142,33 @@ def test_a_new_connection_that_fails_at_once(tmp_path):
     (pool,) = read([path]).pools
     (failure,) = pool.sessions[-1]
     assert failure.start - failure.earliest == pytest.approx(1)
+
+
+def test_statements_after_the_failure_do_not_close_the_block(tmp_path):
+    """Postgres writes them with transaction number 0."""
+    aborted = "ERROR", "current transaction is aborted, commands ignored until end of transaction block"
+    lines = [
+        select(1, "s"),
+        (2, "s", 1, "SELECT", "ERROR", "division by zero"),
+        (3, "s", 0, "SELECT", *aborted),
+        (4, "s", 0, "SELECT", *aborted),
+        select(9, "s", sql="ROLLBACK"),
+    ]
+    (pool,) = read([write(tmp_path / "log.csv", lines)]).pools
+    assert [round(t.hold) for t in pool.sessions[0]] == [0, 7]
+    assert pool.unknown == 1
+
+
+def test_missing_transactions_are_explained(tmp_path):
+    """0.2% of the numbers are skipped: a note must say what that can mean."""
+    lines, counter = [], 0
+    for n in range(1500):
+        counter += 1 + (n % 500 == 250)
+        begin = select(1 + n / 2, "s", counter, sql="BEGIN")
+        lines += [begin, select(1.01 + n / 2, "s", sql="COMMIT")]
+    result = run(write(tmp_path / "log.csv", lines))
+    text = " ".join(result.stdout.split())
+    assert "3 transactions are missing from the log. If they were long, the pool must be much larger" in text
 
 
 def test_a_block_that_opens_and_fails_in_one_string(tmp_path):

@@ -42,6 +42,19 @@ You need Postgres 13 or later with `logging_collector = on`. Changing that one n
 **Logging every statement costs speed and can fill the disk, and the log then holds your data, passwords
 included.** Try it on a test system first, watch the free space, and delete the log when you are done.
 
+First check that nothing hides lines:
+
+```sql
+SHOW log_min_messages;                                -- must not be log, fatal or panic
+SELECT r.rolname, d.datname, s.setconfig              -- must show no log_ settings
+FROM pg_db_role_setting s
+LEFT JOIN pg_roles r ON r.oid = s.setrole
+LEFT JOIN pg_database d ON d.oid = s.setdatabase;
+```
+
+With `log_min_messages` at `log`, `fatal` or `panic`, Postgres hides errors but still logs durations, so timeouts
+vanish without a trace. An app can also change these settings for its own session, which this query does not show.
+
 Write down your old settings, then log every statement during a busy time, for 10 minutes or more:
 
 ```sql
@@ -85,8 +98,9 @@ To stop, run `SELECT pg_rotate_logfile();` again, and only then put your old set
 | 0 | Every pool got an answer. |
 | 2 | At least one did not: the log is incomplete, damaged, in another format, or has no durations for that pool. |
 
-It refuses a log with missing statements, or with failures that could change the answer a lot, because a pool size
-would look too good:
+It refuses a log that clearly lacks statements, or has failures that could change the answer a lot, because a pool
+size would look too good. If up to 5% of the transactions are missing, it does answer, with a note: if those were long,
+the pool must be much larger.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/refusal-dark.png">
@@ -140,7 +154,8 @@ These are made-up workloads of 15 seconds on one laptop.
   connections of that pool, and requests that queued in the app are missing. Connections that Postgres refused
   are counted, but their work is unknown.
 - **It cannot prove that a log is complete.** It catches a duration threshold and often catches sampling. A
-  sampled log that has only autocommit statements of the simple protocol looks complete.
+  sampled log that has only autocommit statements of the simple protocol looks complete. So does a log
+  without errors because of `log_min_messages`, or one where a role or database has its own settings.
 - **It is about transaction pooling.** An app pool often holds a connection for a whole request, which
   is longer. Features that need a session, such as `LISTEN` or temporary tables, are not checked.
 - **It cannot see transactions that were open before the log began or still ran when it ended.** Ten busy

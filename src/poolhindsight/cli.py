@@ -174,7 +174,12 @@ def show(result: dict[str, Any], target: float) -> None:
         print(f"  {'':9}   {'':5}   {result['smallest_without_idle'] or '?':>4}   (without any idle time)")
     notes = list(result["problems"])
     if result["unlogged_transactions"] and not any("counted" in note for note in notes):
-        notes.append(f"{plural(result['unlogged_transactions'], 'transaction')} may be missing from the log.")
+        count = result["unlogged_transactions"]
+        verb, were = ("is", "it was") if count == 1 else ("are", "they were")
+        notes.append(
+            f"{plural(count, 'transaction')} {verb} missing from the log. "
+            f"If {were} long, the pool must be much larger than this."
+        )
     if result["failures_of_unknown_length"] and result["smallest"]:
         notes.append(
             f"{plural(result['failures_of_unknown_length'], 'transaction')} failed, and the log does not say "
